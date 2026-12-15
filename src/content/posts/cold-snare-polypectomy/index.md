@@ -6,6 +6,7 @@ topic: colonoscopy
 tags: ["內視鏡檢查","大腸","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：5 mm 以下小瘜肉為什麼建議用冷圈套？夾子一口夾乾淨的比例，3 mm 92%、4 mm 60%、5 mm 31%"
+blogger: https://yantinglinmd.blogspot.com/2026/12/colon-polyp-cold-snare.html
 ---
 做完大腸鏡，常有人拿著報告問我：「上面寫 cold snare，跟用夾子夾掉有什麼差別？」
 
