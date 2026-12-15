@@ -1,10 +1,9 @@
 ---
-// 首頁：左欄是姓名與一行說明、最新文章、依主題找文章；右欄是醫師名片卡、標籤
-// 版面目標：1440×900 視窗不必捲動就看得到最新文章與六個主題；預約與關於醫師在頁首已有，這裡不重複放
+// 首頁：左欄是專科、姓名、一行說明，接著最新文章與依主題找文章；右欄是醫師名片卡、主題、標籤（借鑑原 Blogger 側欄）
+// 1024px 以上左右兩欄；手機依序往下排，側欄在最後
 import Base from '../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
 import WithSide from '../components/WithSide.astro';
-import NameFont from '../components/NameFont.astro';
 import { fmtDate } from 'site-theme/lib';
 import { SITE, AUTHOR, TOPICS, url } from '../site';
 import { allPosts } from '../posts';
@@ -12,24 +11,26 @@ const posts = await allPosts();
 const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
 ---
 <Base wide>
-  <Fragment slot="head"><NameFont /></Fragment>
   <WithSide topics={false}>
+    <!-- 預約與關於醫師在頁首已有，這裡不重複放按鈕 -->
     <section class="hero">
+      <p class="eyebrow">{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
       <Title text={SITE.hero} />
       <p class="tagline">{AUTHOR.tagline}</p>
     </section>
 
     <section>
-      <div class="sh"><h2>最新文章</h2><a href={url('/posts/')}>全部 {posts.length} 篇</a></div>
+      <h2>最新文章</h2>
       <ul class="latest">
-        {posts.slice(0, 4).map((p) => (
+        {posts.slice(0, 6).map((p) => (
           <li><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time><a href={url(`/posts/${p.id}/`)}>{p.data.title}</a></li>
         ))}
       </ul>
+      <p class="more"><a href={url('/posts/')}>看全部 {posts.length} 篇文章</a></p>
     </section>
 
     <section>
-      <div class="sh"><h2>依主題找文章</h2></div>
+      <h2>依主題找文章</h2>
       <ul class="topics">
         {TOPICS.map((t) => (
           <li>
@@ -42,40 +43,31 @@ const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
   </WithSide>
 </Base>
 <style>
-  .hero { margin: 22px 0 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
-  .hero :global(h1) { margin: 0; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; color: var(--ink); }
-  .tagline { margin: 10px 0 0; font-size: 18px; line-height: 1.7; color: var(--text); }
-  /* 區塊標題：比文章頁小、不加金線，右邊放「全部文章」 */
-  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 24px 0 6px; }
-  .sh h2 { margin: 0; font-size: 21px; }
-  .sh h2::after { display: none; }
-  .sh a { font-size: 15px; white-space: nowrap; }
+  /* 閱讀版：主標題區不做浮起卡片，改成紙面上的標題加細線分隔；文章與主題標題用內文深色，滑過才轉連結色 */
+  .hero { margin: 48px 0 8px; padding: 0 0 44px; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0 0 12px; font-size: 17px; font-weight: 500; letter-spacing: .04em; color: var(--primary); }
+  .hero :global(h1) { margin: 0; font-size: 48px; line-height: 1.25; letter-spacing: .06em; }
+  .tagline { margin: 16px 0 0; font-size: 20px; line-height: 1.8; color: var(--text); max-width: 36em; }
   .latest, .topics { list-style: none; padding: 0; margin: 0; }
-  .latest li { display: grid; grid-template-columns: 9.5em 1fr; gap: 0 20px; padding: 7px 0; border-bottom: 1px solid var(--line); }
-  .latest time { font-size: 15px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .latest li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .latest time { font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
   .latest a, .topics a { color: var(--ink); font-weight: 600; line-height: 1.6; text-decoration: none; }
   .latest a:hover, .topics a:hover { color: var(--link); text-decoration: underline; }
-  .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
-  .topics li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .topics a { font-size: 17px; }
-  .topics .c { margin-left: 8px; font-size: 14px; color: var(--muted); }
-  .topics p { margin: 2px 0 0; font-size: 15px; line-height: 1.6; color: var(--text); }
-  /* 電腦版：說明句放在姓名右邊同一行，省下一行高度 */
+  .more { margin: 20px 0 0; font-size: 16px; }
+  .topics { display: grid; gap: 0 40px; }
+  .topics li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .topics a { font-size: 19px; }
+  .topics .c { margin-left: 12px; font-size: 15px; color: var(--muted); }
+  .topics p { margin: 6px 0 0; font-size: 16px; line-height: 1.8; color: var(--text); }
   @media (min-width: 1024px) {
-    .hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
-    .tagline { margin: 0; }
-  }
-  @media (max-width: 760px) {
-    .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+    .hero { margin-top: 64px; }
+    .topics { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) {
-    .hero { margin-top: 20px; padding-bottom: 18px; }
-    .hero :global(h1) { font-size: 32px; }
-    .tagline { font-size: 16px; margin-top: 6px; }
-    .sh { margin-top: 22px; }
-    .sh h2 { font-size: 20px; }
-    .latest li { grid-template-columns: 1fr; padding: 8px 0; }
-    .latest time { font-size: 14px; padding: 0; }
-    .topics p { font-size: 14px; }
+    .hero { margin-top: 32px; padding-bottom: 32px; }
+    .eyebrow { font-size: 15px; letter-spacing: .02em; }
+    .hero :global(h1) { font-size: 36px; }
+    .tagline { font-size: 18px; }
+    .latest li { grid-template-columns: 1fr; padding: 14px 0; }
   }
 </style>

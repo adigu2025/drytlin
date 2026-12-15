@@ -1,26 +1,33 @@
 /* 個人網站的閱讀版配色與排版：蓋在 site-theme/theme.css 之後，只影響本站（診所官網仍用企業色）
    配色：暖白紙張底、暖炭灰內文（不用純黑，長時間讀較不刺眼）、低彩度藍綠連結、陶土色預約鈕
    對比（2026-12-15 量）：淺色內文 11.2、次要字 5.5、連結 5.8、預約鈕 5.3；深色內文 11.9、次要字 6.8、連結 9.0、預約鈕 8.3
-   排版：電腦版內文每行約 35 字、行高 1.9、段距 1.3 行 */
+   排版：電腦版內文每行約 35 字、行高 1.9、段距 1.3 行
+   字型（2026-12-15）：內文思源黑體（Noto Sans TC）、h1 思源明體，字型檔在 Base.astro 載入 */
 :root {
+  --font: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --primary: #2D6A72; --on-primary: #fff; --primary-hover: #1F4D53;
   --cta: #A8541C; --on-cta: #fff; --cta-hover: #84411A;
-  --accent: #C89B5E;
-  --bg: #FAF7F2; --surface: #FFFDFA; --teal-50: #EFF3F0; --line: #E7E1D7;
-  --ink: #22201C; --text: #3A3631; --muted: #6B645B; --link: #2D6A72;
+  --accent: #BF9258;
+  --bg: #FBF9F5; --surface: #FFFFFF; --teal-50: #EEF4F3; --line: #E9E4DB;
+  --ink: #1F2326; --text: #33363A; --muted: #646A70; --link: #276570;
   --shadow: 0 1px 2px rgba(60, 48, 30, .05), 0 6px 20px rgba(60, 48, 30, .06);
 }
 :root[data-theme="dark"] {
   --primary: #8FC1C4; --on-primary: #191816; --primary-hover: #B7D9DB;
   --cta: #E0A464; --on-cta: #1E1408; --cta-hover: #EBBE88;
   --accent: #B98E55;
-  --bg: #191816; --surface: #211F1C; --teal-50: #24302D; --line: #36332E;
-  --ink: #EFEBE4; --text: #D9D3C9; --muted: #A69F94; --link: #8FC1C4;
+  --bg: #17191B; --surface: #1F2224; --teal-50: #22302F; --line: #33373A;
+  --ink: #F0EEEA; --text: #D8D6D1; --muted: #A3A6A8; --link: #8FC1C4;
   --shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
-body { line-height: 1.9; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { letter-spacing: .01em; }
-h1 { line-height: 1.35; }
+body { line-height: 1.9; -webkit-font-smoothing: antialiased; font-feature-settings: "palt" 0; }
+h1, h2, h3 { letter-spacing: .02em; font-weight: 700; }
+/* h1 用明體，像書名；h2、h3 維持黑體，掃讀比較快 */
+h1 { line-height: 1.35; font-family: var(--serif); }
+.brand { font-family: var(--serif); letter-spacing: .03em; }
+.site-head nav a { font-weight: 500; }
+strong, b { font-weight: 700; color: var(--ink); }
 /* h2：拿掉左側粗框，改成標題下方一小段金線，版面比較安靜 */
 h2 { border-left: 0; padding-left: 0; margin: 56px 0 20px; }
 h2::after { content: ""; display: block; width: 36px; height: 3px; margin-top: 12px; border-radius: 2px; background: var(--accent); }
