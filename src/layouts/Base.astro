@@ -2,6 +2,7 @@
 // 個人網站外框：版型來自 site-theme，這裡只放本站的頁首、頁尾與醫師、診所結構化資料
 import Shell from 'site-theme/Shell.astro';
 import Header from 'site-theme/Header.astro';
+import Fab from 'site-theme/Fab.astro';
 import { SITE, AUTHOR, CLINIC, LINKS, NOINDEX, url } from '../site';
 
 interface Props {
@@ -51,6 +52,7 @@ const nav: [string, string][] = [
   <slot name="head" slot="head" />
   <Header slot="header" brand={SITE.short} sub="消化內科" nav={nav} />
   <slot />
+  <Fab items={[[CLINIC.booking, '線上預約'], [LINKS.line, 'LINE 詢問']]} />
   <Fragment slot="footer">
     <p class="disclaimer">本網站內容僅供醫學衛教，不能取代面對面的診斷與治療。如有不適請就醫。</p>
     <p class="foot-links">

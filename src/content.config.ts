@@ -14,6 +14,7 @@ const posts = defineCollection({
     cover: image().optional(),
     coverAlt: z.string().optional(),
     blogger: z.string().url().optional(),
+    threads: z.string().url().optional(), // Threads 短版貼文網址，文末顯示
     draft: z.boolean().default(false),
   }),
 });

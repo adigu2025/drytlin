@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import type { ListItem } from 'site-theme/lib';
-import { url, fmtDate, topicName } from './site';
+import { readMinutes, type ListItem } from 'site-theme/lib';
+import { url, topicName } from './site';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -16,6 +16,6 @@ export const toItems = (posts: Post[]): ListItem[] =>
     href: url(`/posts/${p.id}/`),
     title: p.data.title,
     description: p.data.description,
-    meta: `${fmtDate(p.data.date)}｜${topicName(p.data.topic)}`,
+    meta: `${topicName(p.data.topic)}｜閱讀約 ${readMinutes(p.body)} 分鐘`,
     cover: p.data.cover,
   }));

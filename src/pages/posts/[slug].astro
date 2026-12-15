@@ -3,15 +3,30 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
+import Toc from 'site-theme/Toc.astro';
+import Share from 'site-theme/Share.astro';
+import PostList from 'site-theme/PostList.astro';
 import { faqOf, faqLd } from 'site-theme/lib';
 import { AUTHOR, CLINIC, url, fmtDate, topicName } from '../../site';
-import { allPosts, type Post } from '../../posts';
+import { allPosts, toItems, type Post } from '../../posts';
 
 export async function getStaticPaths() {
-  return (await allPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const all = await allPosts();
+  return all.map((post, i) => {
+    // 同主題優先，其次共用標籤，再補最新文章，湊滿 3 篇
+    const others = all.filter((p) => p.id !== post.id);
+    const shared = (p: Post) => p.data.tags.filter((t) => post.data.tags.includes(t)).length;
+    const related = [
+      ...others.filter((p) => p.data.topic === post.data.topic),
+      ...others.filter((p) => p.data.topic !== post.data.topic && shared(p) > 0).sort((a, b) => shared(b) - shared(a)),
+      ...others,
+    ].filter((p, j, arr) => arr.indexOf(p) === j).slice(0, 3);
+    // allPosts 新到舊：較新的是「下一篇」
+    return { params: { slug: post.id }, props: { post, newer: all[i - 1], older: all[i + 1], related } };
+  });
 }
-const { post } = Astro.props as { post: Post };
-const { Content } = await render(post);
+const { post, newer, older, related } = Astro.props as { post: Post; newer?: Post; older?: Post; related: Post[] };
+const { Content, headings } = await render(post);
 const d = post.data;
 const abs = (p: string) => new URL(url(p), Astro.site).href;
 const home = abs('/');
@@ -46,23 +61,47 @@ jsonld.push(...faqLd(faq));
   <article data-pagefind-body>
     <Title text={d.title} />
     <p class="byline">
-      <a href={url('/about/')}>{AUTHOR.title}</a>｜發表 {fmtDate(d.date)}
-      {d.updated && d.updated > d.date && <>｜最後更新 {fmtDate(d.updated)}</>}
+      <a href={url('/about/')}>{AUTHOR.title}</a>撰寫｜最後更新 <time datetime={(d.updated ?? d.date).toISOString().slice(0, 10)}>{fmtDate(d.updated ?? d.date)}</time>
     </p>
-    <div class="body"><Content /></div>
+    <Toc headings={headings} />
+    <div class="body num-h2"><Content /></div>
+    {d.threads && <p class="threads" data-pagefind-ignore>趕時間的話，可以先看 <a href={d.threads}>Threads 短版</a>。</p>}
     <p class="tags" data-pagefind-ignore>
       {d.tags.map((t) => <a class="tag" href={url(`/tags/${t}/`)}>{t}</a>)}
     </p>
   </article>
-  <aside class="bio">
+  <Share href={abs(`/posts/${post.id}/`)} />
+  <aside class="bio" data-pagefind-ignore>
     <p class="nm">{AUTHOR.title}｜{AUTHOR.specialty}</p>
     <p>{CLINIC.name}。想和我討論你的狀況，歡迎到門診。</p>
-    <p class="row"><a class="btn" href={CLINIC.booking}>線上預約</a> <a href={url('/about/')}>醫師介紹</a></p>
+    <p class="row"><a class="btn" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/about/')}>醫師介紹</a></p>
   </aside>
+  <div class="note-box" role="note" data-pagefind-ignore>
+    <p>本文是衛教資訊，每個人的狀況不同，不能取代醫師面對面的診斷與治療。身體不舒服或症狀持續，請就醫評估。</p>
+  </div>
+  {(newer || older) && (
+    <nav class="prevnext" aria-label="上一篇與下一篇" data-pagefind-ignore>
+      {older ? <a href={url(`/posts/${older.id}/`)}><span class="lb">上一篇</span>{older.data.title}</a> : <span />}
+      {newer ? <a class="nx" href={url(`/posts/${newer.id}/`)}><span class="lb">下一篇</span>{newer.data.title}</a> : <span />}
+    </nav>
+  )}
+  {related.length > 0 && (
+    <section data-pagefind-ignore>
+      <h2>相關文章</h2>
+      <PostList items={toItems(related)} />
+    </section>
+  )}
 </Base>
 <style>
-  .byline { font-size: 15px; color: var(--muted); margin: 0 0 24px; }
-  .byline a { color: var(--muted); }
+  .byline { font-size: 16px; color: var(--muted); margin: 0 0 24px; }
+  .byline a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  .threads { margin-top: 32px; }
+  .prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .prevnext a { display: block; font-size: 16px; line-height: 1.6; text-decoration: none; }
+  .prevnext a:hover { text-decoration: underline; }
+  .prevnext .nx { text-align: right; }
+  .prevnext .lb { display: block; font-size: 15px; color: var(--muted); }
+  @media (max-width: 520px) { .prevnext { grid-template-columns: 1fr; } .prevnext .nx { text-align: left; } }
   .body :global(img) { display: block; margin: 20px auto; border-radius: 8px; }
   .body :global(ul), .body :global(ol) { padding-left: 1.4em; }
   .body :global(li) { margin: 4px 0; }
