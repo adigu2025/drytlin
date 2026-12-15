@@ -21,6 +21,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm update site-theme   # 每次建置都拿最新的共用版型
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

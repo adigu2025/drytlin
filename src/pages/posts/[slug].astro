@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Title from '../../components/Title.astro';
+import Title from 'site-theme/Title.astro';
+import { faqOf, faqLd } from 'site-theme/lib';
 import { AUTHOR, CLINIC, url, fmtDate, topicName } from '../../site';
-import { allPosts, faqOf, type Post } from '../../posts';
+import { allPosts, type Post } from '../../posts';
 
 export async function getStaticPaths() {
   return (await allPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -38,7 +39,7 @@ const jsonld: object[] = [
     ],
   },
 ];
-if (faq.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+jsonld.push(...faqLd(faq));
 ---
 <Base title={d.title} description={d.description} image={`/og/${post.id}.jpg`} imageAlt={d.coverAlt} type="article" jsonld={jsonld}>
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ <a href={url(`/topics/${d.topic}/`)}>{topicName(d.topic)}</a></p>

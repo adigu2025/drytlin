@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
-import Pager from '../../components/Pager.astro';
+import PostList from 'site-theme/PostList.astro';
+import Pager from 'site-theme/Pager.astro';
 import { SITE } from '../../site';
-import { allPosts } from '../../posts';
+import { allPosts, toItems } from '../../posts';
 export async function getStaticPaths({ paginate }) {
   return paginate(await allPosts(), { pageSize: SITE.perPage });
 }
@@ -12,6 +12,6 @@ const { page } = Astro.props;
 <Base title={page.currentPage > 1 ? `全部文章（第 ${page.currentPage} 頁）` : '全部文章'}>
   <h1>全部文章</h1>
   <p class="muted">共 {page.total} 篇，新到舊排列。</p>
-  <PostList posts={page.data} />
+  <PostList items={toItems(page.data)} />
   <Pager page={page} />
 </Base>

@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostList from '../components/PostList.astro';
+import PostList from 'site-theme/PostList.astro';
 import { AUTHOR, CLINIC, TOPICS, url } from '../site';
-import { allPosts } from '../posts';
+import { allPosts, toItems } from '../posts';
 const posts = await allPosts();
 const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
 ---
@@ -21,7 +21,7 @@ const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
   </ul>
 
   <h2>最新文章</h2>
-  <PostList posts={posts.slice(0, 6)} />
+  <PostList items={toItems(posts.slice(0, 6))} />
   <p><a href={url('/posts/')}>看全部文章</a></p>
 </Base>
 <style>

@@ -1,3 +1,4 @@
+export { url, fmtDate } from 'site-theme/lib';
 // 全站設定：網站資訊、醫師資料、主題、連結。改這裡就好，版型不用動。
 export const NOINDEX = true; // 試運行期間不讓搜尋引擎收錄，上線時改 false
 
@@ -50,19 +51,14 @@ export const LINKS = {
   line: 'https://lin.ee/tozJQav',
 };
 
-// 首頁主題卡與主題頁。intro 是主題頁的醫師導讀，YT 可以直接改寫
+// 首頁主題卡與主題頁。intro 是主題頁的醫師導讀（vera 起草、iris 審過，2026-12-15）
 export const TOPICS = [
-  { id: 'gastroscopy', name: '胃鏡', intro: '胃鏡怎麼選、檢查前要準備什麼、報告怎麼看，相關文章都整理在這裡。' },
-  { id: 'colonoscopy', name: '大腸鏡與瘜肉', intro: '大腸鏡的品質、清腸、瘜肉切除與追蹤間隔，相關文章都整理在這裡。' },
-  { id: 'liver', name: '肝膽', intro: '脂肪肝、病毒性肝炎、酒精與肝臟、膽囊與膽道，相關文章都整理在這裡。' },
-  { id: 'gi-symptoms', name: '胃食道逆流與腸胃症狀', intro: '火燒心、胃痛、脹氣、排便習慣改變，相關文章都整理在這裡。' },
-  { id: 'obesity', name: '肥胖治療', intro: '肥胖是慢性病。藥物、飲食與追蹤，相關文章都整理在這裡。' },
-  { id: 'beyond', name: '走出診間', intro: '論文導讀、心血管與其他健康議題，相關文章都整理在這裡。' },
+  { id: 'gastroscopy', name: '胃鏡', intro: '我把胃鏡的選擇、檢查前準備與報告判讀寫在這一頁。準備做胃鏡，或拿到報告看不懂的人，可以先從這裡讀起。' },
+  { id: 'colonoscopy', name: '大腸鏡與瘜肉', intro: '這一頁寫大腸鏡的清腸、檢查品質，以及瘜肉切除後的追蹤間隔。排到大腸鏡或剛切過瘜肉的人適用。' },
+  { id: 'liver', name: '肝膽', intro: '我整理了脂肪肝、病毒性肝炎、酒精與肝臟，以及膽囊膽道的問題。肝功能異常或有膽結石的人，可以先看這一頁。' },
+  { id: 'gi-symptoms', name: '胃食道逆流與腸胃症狀', intro: '火燒心、胃痛、脹氣與排便習慣改變，是我在門診常被問到的症狀。這一頁寫常見原因與該就醫的時機。' },
+  { id: 'obesity', name: '肥胖治療', intro: '這一頁談肥胖的藥物、飲食與追蹤，我把肥胖當成慢性病來看。正在考慮減重治療的人，可以先讀這一頁。' },
+  { id: 'beyond', name: '走出診間', intro: '診間以外的事寫在這裡，包括我的生活、閱讀、論文導讀，和一些隨想。想多認識我的人，歡迎翻翻。' },
 ] as const;
 
 export const topicName = (id: string) => TOPICS.find((t) => t.id === id)?.name ?? id;
-
-// 站內連結一律經過這裡，自動加上 base
-export const url = (p = '/') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}${p}`;
-
-export const fmtDate = (d: Date) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;

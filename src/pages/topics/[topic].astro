@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import PostList from 'site-theme/PostList.astro';
 import { TOPICS, url } from '../../site';
-import { allPosts } from '../../posts';
+import { allPosts, toItems } from '../../posts';
 export async function getStaticPaths() {
   const posts = await allPosts();
   return TOPICS.map((t) => ({ params: { topic: t.id }, props: { t, posts: posts.filter((p) => p.data.topic === t.id) } }));
@@ -18,6 +18,6 @@ const jsonld = [{ '@type': 'BreadcrumbList', itemListElement: [
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ 主題</p>
   <h1>{t.name}</h1>
   <p class="lead">{t.intro}</p>
-  {posts.length ? <PostList posts={posts} /> : <p class="muted">這個主題的文章整理中。</p>}
+  {posts.length ? <PostList items={toItems(posts)} /> : <p class="muted">這個主題的文章整理中。</p>}
 </Base>
 <style>.lead { padding: 16px 20px; background: var(--teal-50); border-radius: 8px; }</style>
