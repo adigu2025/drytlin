@@ -120,9 +120,15 @@ jsonld.push(...faqLd(faq));
   .prevnext .nx { text-align: right; }
   .prevnext .lb { display: block; font-size: 15px; color: var(--muted); }
   @media (max-width: 520px) { .prevnext { grid-template-columns: 1fr; } .prevnext .nx { text-align: left; } }
-  .body :global(img) { display: block; margin: 20px auto; border-radius: 8px; }
+  /* 內文：每行約 35 字（36em），字距微開，段距 1.3 行；圖片與文字同寬 */
+  .body { letter-spacing: .02em; }
+  .body > :global(*) { max-width: 36em; }
+  .body > :global(p) { margin: 0 0 1.3em; }
+  .body :global(img) { display: block; max-width: 100%; margin: 36px 0; border-radius: 12px; border: 1px solid var(--line); }
   .body :global(ul), .body :global(ol) { padding-left: 1.4em; }
-  .body :global(li) { margin: 4px 0; }
+  .body :global(li) { margin: 6px 0; }
+  .body :global(h2[data-nonum] ~ ol) { font-size: 16px; line-height: 1.7; color: var(--muted); letter-spacing: 0; }
+  @media (max-width: 520px) { .body { letter-spacing: .01em; } .body :global(img) { margin: 28px 0; border-radius: 8px; } }
   .tags { margin-top: 32px; }
   .bio { margin-top: 32px; padding: 20px 24px; background: var(--teal-50); border-radius: 10px; }
   .bio p { margin: 4px 0; }
