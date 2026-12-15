@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { url, fmtDate, topicName } from '../site';
+import type { Post } from '../posts';
+const { posts } = Astro.props as { posts: Post[] };
+---
+<ul class="post-list">
+  {posts.map((p) => (
+    <li>
+      <a class="card" href={url(`/posts/${p.id}/`)}>
+        {p.data.cover && <Image src={p.data.cover} alt="" width={240} height={300} class="thumb" />}
+        <span class="txt">
+          <span class="t">{p.data.title}</span>
+          <span class="d">{p.data.description}</span>
+          <span class="meta">{fmtDate(p.data.date)}｜{topicName(p.data.topic)}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .post-list { list-style: none; padding: 0; margin: 16px 0; }
+  .post-list li { border-bottom: 1px solid var(--line); }
+  .card { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px 0; text-decoration: none; color: var(--text); }
+  .card:hover .t { color: var(--teal); }
+  .thumb { width: 96px; height: 120px; object-fit: cover; border-radius: 6px; }
+  .txt { display: block; }
+  .t { display: block; font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.5; }
+  .d { display: block; font-size: 16px; color: var(--muted); margin: 4px 0; line-height: 1.7; }
+  .meta { display: block; font-size: 14px; color: var(--muted); }
+</style>

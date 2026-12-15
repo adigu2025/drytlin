@@ -1,0 +1,6 @@
+---
+// h1 不經過 keepWords，在全形標點後切段、每段不斷開，避免詞語跨行
+const { text } = Astro.props as { text: string };
+const segs = text.split(/(?<=[，。？！：；、）])/).filter(Boolean);
+---
+<h1>{segs.map((s) => <span class="seg">{s}</span>)}</h1>

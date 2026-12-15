@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../site';
+---
+<Base title="站內搜尋" description="搜尋林彥廷醫師的衛教文章。">
+  <link slot="head" rel="stylesheet" href={url('/pagefind/pagefind-ui.css')} />
+  <h1>站內搜尋</h1>
+  <div id="search"></div>
+  <script is:inline define:vars={{ ui: url('/pagefind/pagefind-ui.js') }}>
+    const s = document.createElement('script');
+    s.src = ui;
+    s.onload = () => new PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder: '搜尋文章', zero_results: '找不到「[SEARCH_TERM]」相關的文章' } });
+    document.head.appendChild(s);
+  </script>
+</Base>
+<style is:global>
+  #search { --pagefind-ui-primary: #3E6A7C; --pagefind-ui-text: #152831; --pagefind-ui-font: inherit; --pagefind-ui-scale: 1; }
+  #search .pagefind-ui__search-input { font-size: 18px; }
+</style>

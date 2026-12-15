@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Title from '../../components/Title.astro';
+import { AUTHOR, CLINIC, url, fmtDate, topicName } from '../../site';
+import { allPosts, faqOf, type Post } from '../../posts';
+
+export async function getStaticPaths() {
+  return (await allPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const d = post.data;
+const abs = (p: string) => new URL(url(p), Astro.site).href;
+const home = abs('/');
+const faq = faqOf(post.rendered?.html);
+const jsonld: object[] = [
+  {
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.date.toISOString().slice(0, 10),
+    dateModified: (d.updated ?? d.date).toISOString().slice(0, 10),
+    author: { '@id': `${home}#physician` },
+    publisher: { '@id': `${home}#physician` },
+    image: abs(`/og/${post.id}.jpg`),
+    mainEntityOfPage: abs(`/posts/${post.id}/`),
+    inLanguage: 'zh-Hant-TW',
+    keywords: d.tags.join(','),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: home },
+      { '@type': 'ListItem', position: 2, name: topicName(d.topic), item: abs(`/topics/${d.topic}/`) },
+      { '@type': 'ListItem', position: 3, name: d.title },
+    ],
+  },
+];
+if (faq.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={d.title} description={d.description} image={`/og/${post.id}.jpg`} imageAlt={d.coverAlt} type="article" jsonld={jsonld}>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ <a href={url(`/topics/${d.topic}/`)}>{topicName(d.topic)}</a></p>
+  <article data-pagefind-body>
+    <Title text={d.title} />
+    <p class="byline">
+      <a href={url('/about/')}>{AUTHOR.title}</a>｜發表 {fmtDate(d.date)}
+      {d.updated && d.updated > d.date && <>｜最後更新 {fmtDate(d.updated)}</>}
+    </p>
+    <div class="body"><Content /></div>
+    <p class="tags" data-pagefind-ignore>
+      {d.tags.map((t) => <a class="tag" href={url(`/tags/${t}/`)}>{t}</a>)}
+    </p>
+  </article>
+  <aside class="bio">
+    <p class="nm">{AUTHOR.title}｜{AUTHOR.specialty}</p>
+    <p>{CLINIC.name}。想和我討論你的狀況，歡迎到門診。</p>
+    <p class="row"><a class="btn" href={CLINIC.booking}>線上預約</a> <a href={url('/about/')}>醫師介紹</a></p>
+  </aside>
+</Base>
+<style>
+  .byline { font-size: 15px; color: var(--muted); margin: 0 0 24px; }
+  .byline a { color: var(--muted); }
+  .body :global(img) { display: block; margin: 20px auto; border-radius: 8px; }
+  .body :global(ul), .body :global(ol) { padding-left: 1.4em; }
+  .body :global(li) { margin: 4px 0; }
+  .tags { margin-top: 32px; }
+  .bio { margin-top: 32px; padding: 20px 24px; background: var(--teal-50); border-radius: 10px; }
+  .bio p { margin: 4px 0; }
+  .bio .nm { font-weight: 700; color: var(--navy); }
+  .bio .row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+</style>

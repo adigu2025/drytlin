@@ -1,0 +1,157 @@
+---
+// 全站外框：head（SEO、分享卡片、結構化資料）、頁首、頁尾、詞語不跨行
+import { SITE, AUTHOR, CLINIC, LINKS, NOINDEX, url } from '../site';
+
+interface Props {
+  title?: string;          // 頁面標題，首頁不給
+  description?: string;
+  image?: string;          // 分享圖，站內路徑（不含 base）
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];       // 額外的結構化資料
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, image = '/og/default.jpg', imageAlt = SITE.name, type = 'website', jsonld = [], noindex = NOINDEX } = Astro.props;
+const fullTitle = title ? `${title}｜${SITE.short}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url(image), Astro.site).href;
+const home = new URL(url('/'), Astro.site).href;
+
+// 每頁都帶醫師與診所，Google 才知道作者是誰
+const graph = [
+  {
+    '@type': 'Physician',
+    '@id': `${home}#physician`,
+    name: AUTHOR.title,
+    alternateName: AUTHOR.en,
+    medicalSpecialty: 'Gastroenterologic',
+    url: new URL(url('/about/'), Astro.site).href,
+    worksFor: { '@id': `${home}#clinic` },
+    sameAs: [LINKS.instagram, LINKS.threads],
+  },
+  {
+    '@type': 'MedicalClinic',
+    '@id': `${home}#clinic`,
+    name: CLINIC.name,
+    telephone: '+886-7-3739496',
+    address: { '@type': 'PostalAddress', addressRegion: CLINIC.addressParts.region, addressLocality: CLINIC.addressParts.locality, streetAddress: CLINIC.addressParts.street, addressCountry: 'TW' },
+    url: CLINIC.booking,
+  },
+  { '@type': 'WebSite', '@id': `${home}#website`, name: SITE.name, url: home, inLanguage: SITE.lang, publisher: { '@id': `${home}#physician` } },
+  ...jsonld,
+];
+const nav = [
+  ['/', '首頁'],
+  ['/posts/', '文章'],
+  ['/tags/', '標籤'],
+  ['/search/', '搜尋'],
+  ['/about/', '關於醫師'],
+];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('/rss.xml')} />
+  <link rel="sitemap" href={url('/sitemap-index.xml')} />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content={title ?? SITE.name} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title ?? SITE.name} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href={url('/')}>{SITE.short}<span>消化內科</span></a>
+      <nav aria-label="主選單">
+        {nav.map(([p, t]) => <a href={url(p)} aria-current={here === url(p) ? 'page' : undefined}>{t}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="disclaimer">本網站內容僅供醫學衛教，不能取代面對面的診斷與治療。如有不適請就醫。</p>
+      <p class="foot-links">
+        <a href={CLINIC.booking}>線上預約</a>
+        <a href={LINKS.line}>診所 LINE</a>
+        <a href={LINKS.instagram}>Instagram</a>
+        <a href={LINKS.threads}>Threads</a>
+        <a href={url('/rss.xml')}>RSS</a>
+      </p>
+      <p>{AUTHOR.title}｜{CLINIC.name}｜{CLINIC.address}｜<a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
+    </div>
+  </footer>
+  <script is:inline src="https://adigu2025.github.io/tools/kit/keep-words.js" defer></script>
+  <script is:inline>addEventListener('DOMContentLoaded', () => window.keepWords && keepWords(document));</script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --teal: #3E6A7C; --gold: #BC7F30; --navy: #152831;
+    --teal-50: #EEF3F5; --line: #D5DEE2; --text: #152831; --muted: #3F525B;
+    --font: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font); color: var(--text); background: #fff; font-size: 18px; line-height: 1.8; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:hover { color: var(--navy); }
+  img { max-width: 100%; height: auto; }
+  h1, h2, h3 { line-height: 1.4; color: var(--navy); }
+  h1 { font-size: 30px; margin: 32px 0 8px; }
+  h2 { font-size: 24px; margin: 40px 0 12px; padding-left: 12px; border-left: 5px solid var(--gold); }
+  h3 { font-size: 20px; margin: 28px 0 8px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 9; }
+  .site-head { background: var(--navy); }
+  .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; }
+  .brand span { font-size: 15px; font-weight: 400; margin-left: 8px; opacity: .85; }
+  .brand:hover { color: #fff; }
+  .site-head nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .site-head nav a { color: #fff; text-decoration: none; font-size: 16px; padding: 4px 0; }
+  .site-head nav a[aria-current="page"] { border-bottom: 3px solid var(--gold); }
+  main { padding-bottom: 48px; min-height: 60vh; }
+  .site-foot { background: var(--teal-50); border-top: 1px solid var(--line); padding: 24px 0; font-size: 15px; color: var(--muted); }
+  .site-foot p { margin: 6px 0; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .disclaimer { color: var(--navy); }
+  .muted { color: var(--muted); font-size: 15px; }
+  .btn { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 6px; }
+  .btn:hover { background: var(--navy); color: #fff; }
+  .tag { display: inline-block; font-size: 15px; background: var(--teal-50); color: var(--teal); padding: 2px 10px; border-radius: 999px; text-decoration: none; margin: 0 6px 6px 0; }
+  .crumbs { font-size: 15px; margin-top: 16px; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .seg { display: inline-block; }
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
+  }
+</style>
