@@ -1,22 +1,28 @@
 ---
-// 首頁：左欄是姓名、一行說明、預約，接著最新文章與依主題找文章；右欄是醫師名片卡、主題、標籤（借鑑原 Blogger 側欄）
+// 首頁：左欄是專科、姓名、一行說明，接著最新文章與依主題找文章；右欄是醫師名片卡、主題、標籤（借鑑原 Blogger 側欄）
 // 1024px 以上左右兩欄；手機依序往下排，側欄在最後
 import Base from '../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
 import WithSide from '../components/WithSide.astro';
 import { fmtDate } from 'site-theme/lib';
-import { SITE, AUTHOR, CLINIC, TOPICS, url } from '../site';
+import { SITE, AUTHOR, TOPICS, url } from '../site';
 import { allPosts } from '../posts';
 const posts = await allPosts();
 const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
 ---
 <Base wide>
+  <!-- 主標題用明體：只下載「林彥廷醫師」五個字，約數 KB；載不到就用系統明體 -->
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=${encodeURIComponent(SITE.hero.replace(/\s/g, ''))}`} />
+  </Fragment>
   <WithSide topics={false}>
+    <!-- 預約與關於醫師在頁首已有，這裡不重複放按鈕 -->
     <section class="hero">
+      <p class="eyebrow">{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
       <Title text={SITE.hero} />
       <p class="tagline">{AUTHOR.tagline}</p>
-      <p class="aff">{AUTHOR.specialty}專科醫師</p>
-      <p class="cta"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/about/')}>認識醫師與門診時間</a></p>
     </section>
 
     <section>
@@ -44,11 +50,11 @@ const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
 </Base>
 <style>
   /* 閱讀版：主標題區不做浮起卡片，改成紙面上的標題加細線分隔；文章與主題標題用內文深色，滑過才轉連結色 */
-  .hero { margin: 40px 0 8px; padding: 0 0 36px; border-bottom: 1px solid var(--line); }
-  .hero :global(h1) { margin: 0; }
-  .tagline { margin: 16px 0 0; font-size: 19px; line-height: 1.8; color: var(--text); max-width: 36em; }
-  .aff { margin: 6px 0 28px; color: var(--muted); font-size: 16px; }
-  .cta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero { margin: 48px 0 8px; padding: 0 0 44px; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .08em; color: var(--primary); }
+  .hero :global(h1) { margin: 0; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; font-size: 48px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; color: var(--ink); }
+  .hero :global(h1)::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 24px; border-radius: 2px; background: var(--accent); }
+  .tagline { margin: 22px 0 0; font-size: 20px; line-height: 1.8; color: var(--text); max-width: 36em; }
   .latest, .topics { list-style: none; padding: 0; margin: 0; }
   .latest li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .latest time { font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
@@ -61,11 +67,15 @@ const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
   .topics .c { margin-left: 12px; font-size: 15px; color: var(--muted); }
   .topics p { margin: 6px 0 0; font-size: 16px; line-height: 1.8; color: var(--text); }
   @media (min-width: 1024px) {
-    .hero { margin-top: 56px; }
+    .hero { margin-top: 64px; }
     .topics { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) {
-    .hero { margin-top: 28px; padding-bottom: 28px; }
+    .hero { margin-top: 32px; padding-bottom: 32px; }
+    .eyebrow { font-size: 14px; letter-spacing: .04em; }
+    .hero :global(h1) { font-size: 36px; }
+    .hero :global(h1)::after { margin-top: 18px; }
+    .tagline { font-size: 18px; }
     .latest li { grid-template-columns: 1fr; padding: 14px 0; }
   }
 </style>
