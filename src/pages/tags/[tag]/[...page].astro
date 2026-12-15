@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import WithSide from '../../../components/WithSide.astro';
 import PostList from 'site-theme/PostList.astro';
 import Pager from 'site-theme/Pager.astro';
 import { SITE, url } from '../../../site';
@@ -12,10 +13,12 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 const { tag } = Astro.params;
 ---
-<Base title={`標籤：${tag}`} description={`林彥廷醫師關於「${tag}」的衛教文章。`}>
+<Base title={`標籤：${tag}`} description={`林彥廷醫師關於「${tag}」的衛教文章。`} wide>
+  <WithSide>
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ <a href={url('/tags/')}>標籤</a></p>
   <h1>{tag}</h1>
   <p class="muted">共 {page.total} 篇。</p>
   <PostList items={toItems(page.data)} />
   <Pager page={page} />
+  </WithSide>
 </Base>

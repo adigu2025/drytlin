@@ -1,49 +1,70 @@
 ---
+// 首頁：左欄是姓名、一行說明、預約，接著最新文章與依主題找文章；右欄是醫師名片卡、主題、標籤（借鑑原 Blogger 側欄）
+// 1024px 以上左右兩欄；手機依序往下排，側欄在最後
 import Base from '../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
-import PostList from 'site-theme/PostList.astro';
-import { AUTHOR, CLINIC, TOPICS, url } from '../site';
-import { allPosts, toItems } from '../posts';
+import WithSide from '../components/WithSide.astro';
+import { fmtDate } from 'site-theme/lib';
+import { SITE, AUTHOR, CLINIC, TOPICS, url } from '../site';
+import { allPosts } from '../posts';
 const posts = await allPosts();
 const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
-const first = (s: string) => s.split(/(?<=。)/)[0];
 ---
-<Base>
-  <section class="hero">
-    <Title text={`${AUTHOR.title}｜${AUTHOR.specialty}`} />
-    <p class="intro">{AUTHOR.intro}</p>
-    <p class="cta"><a class="btn" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/about/')}>認識醫師與門診時間</a></p>
-  </section>
+<Base wide>
+  <WithSide topics={false}>
+    <section class="hero">
+      <Title text={SITE.hero} />
+      <p class="tagline">{AUTHOR.tagline}</p>
+      <p class="aff">{AUTHOR.specialty}專科醫師</p>
+      <p class="cta"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/about/')}>認識醫師與門診時間</a></p>
+    </section>
 
-  <h2>依主題找文章</h2>
-  <ul class="topics">
-    {TOPICS.map((t) => (
-      <li>
-        <a href={url(`/topics/${t.id}/`)}>
-          <span class="n">{t.name}</span>
-          <span class="s">{first(t.intro)}</span>
-          <span class="k">{t.keywords.join('、')}</span>
-          <span class="c">{count(t.id)} 篇</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+    <section>
+      <h2>最新文章</h2>
+      <ul class="latest">
+        {posts.slice(0, 6).map((p) => (
+          <li><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time><a href={url(`/posts/${p.id}/`)}>{p.data.title}</a></li>
+        ))}
+      </ul>
+      <p class="more"><a href={url('/posts/')}>看全部 {posts.length} 篇文章</a></p>
+    </section>
 
-  <h2>最新文章</h2>
-  <PostList items={toItems(posts.slice(0, 6))} />
-  <p class="more"><a class="btn-line" href={url('/posts/')}>看全部文章</a></p>
+    <section>
+      <h2>依主題找文章</h2>
+      <ul class="topics">
+        {TOPICS.map((t) => (
+          <li>
+            <a href={url(`/topics/${t.id}/`)}>{t.name}</a><span class="c">{count(t.id)} 篇</span>
+            <p>{t.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </WithSide>
 </Base>
 <style>
-  .hero { margin: 40px 0 16px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .hero { margin: 32px 0 8px; padding: 32px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
   .hero :global(h1) { margin: 0; }
-  .intro { margin: 12px 0 20px; }
+  .tagline { margin: 14px 0 0; font-size: 19px; color: var(--text); }
+  .aff { margin: 4px 0 24px; color: var(--muted); font-size: 16px; }
   .cta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .topics { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .topics a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 20px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--text); }
-  .topics a:hover { border-color: var(--teal); }
-  .topics .n { font-size: 19px; font-weight: 700; color: var(--navy); }
-  .topics .s { font-size: 16px; line-height: 1.7; }
-  .topics .k { font-size: 15px; color: var(--teal); }
-  .topics .c { font-size: 15px; color: var(--muted); margin-top: auto; }
-  .more { margin: 0 0 16px; }
+  .latest, .topics { list-style: none; padding: 0; margin: 0; }
+  .latest li { display: grid; grid-template-columns: 11em 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .latest time { font-size: 15px; font-weight: 700; color: var(--muted); padding-top: 3px; }
+  .latest a { font-weight: 700; text-decoration: none; }
+  .latest a:hover { text-decoration: underline; }
+  .more { margin: 16px 0 0; font-size: 16px; }
+  .topics { display: grid; gap: 0 40px; }
+  .topics li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .topics a { font-size: 19px; font-weight: 700; text-decoration: none; }
+  .topics a:hover { text-decoration: underline; }
+  .topics .c { margin-left: 12px; font-size: 15px; color: var(--muted); }
+  .topics p { margin: 4px 0 0; font-size: 16px; line-height: 1.7; }
+  @media (min-width: 1024px) {
+    .hero { margin-top: 40px; padding: 44px 40px; }
+    .topics { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .latest li { grid-template-columns: 1fr; }
+  }
 </style>

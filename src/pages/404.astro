@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import WithSide from '../components/WithSide.astro';
 import { url } from '../site';
 ---
-<Base title="找不到這一頁" noindex>
+<Base title="找不到這一頁" noindex wide>
+  <WithSide>
   <h1>找不到這一頁</h1>
   <p>網址可能打錯了，或文章已經搬家。</p>
   <p><a class="btn" href={url('/')}>回首頁</a> <a href={url('/search/')}>站內搜尋</a></p>
+  </WithSide>
 </Base>

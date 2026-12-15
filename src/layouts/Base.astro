@@ -13,6 +13,7 @@ interface Props {
   type?: 'website' | 'article';
   jsonld?: object[];
   noindex?: boolean;
+  wide?: boolean;
 }
 const { description = SITE.description, jsonld = [], noindex = NOINDEX, ...rest } = Astro.props;
 const home = new URL(url('/'), Astro.site).href;
@@ -44,24 +45,16 @@ const nav: [string, string][] = [
   ['/', '首頁'],
   ['/posts/', '文章'],
   ['/tags/', '標籤'],
-  ['/search/', '搜尋'],
   ['/about/', '關於醫師'],
 ];
 ---
 <Shell siteName={SITE.name} siteShort={SITE.short} lang={SITE.lang} description={description} graph={graph} noindex={noindex} {...rest}>
   <slot name="head" slot="head" />
-  <Header slot="header" brand={SITE.short} sub="消化內科" nav={nav} />
+  <Header slot="header" brand={SITE.brand} nav={nav} search="/search/" actions={[[CLINIC.booking, '線上預約'], [LINKS.line, '診所 LINE'], [LINKS.instagram, 'Instagram'], [LINKS.threads, 'Threads']]} />
   <slot />
   <Fab items={[[CLINIC.booking, '線上預約'], [LINKS.line, 'LINE 詢問']]} />
   <Fragment slot="footer">
     <p class="disclaimer">本網站內容僅供醫學衛教，不能取代面對面的診斷與治療。如有不適請就醫。</p>
-    <p class="foot-links">
-      <a href={CLINIC.booking}>線上預約</a>
-      <a href={LINKS.line}>診所 LINE</a>
-      <a href={LINKS.instagram}>Instagram</a>
-      <a href={LINKS.threads}>Threads</a>
-      <a href={url('/rss.xml')}>RSS</a>
-    </p>
-    <p>{AUTHOR.title}｜{CLINIC.name}｜{CLINIC.address}｜<a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
+    <p>{AUTHOR.title}｜{CLINIC.name}｜{CLINIC.address}｜<a href={CLINIC.telLink}>{CLINIC.tel}</a>｜<a href={url('/rss.xml')}>RSS 訂閱</a></p>
   </Fragment>
 </Shell>

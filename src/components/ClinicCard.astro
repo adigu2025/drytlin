@@ -1,0 +1,24 @@
+---
+// 醫師名片卡（借鑑原 Blogger 右側欄）：診所外觀、醫師、地址、電話、預約
+import { AUTHOR, CLINIC, url } from '../site';
+const { photo = true } = Astro.props as { photo?: boolean };
+---
+<section class="card" aria-label="看診資訊" data-pagefind-ignore>
+  {photo && <img src={url('/img/clinic-front.webp')} width="560" height="613" alt={`${CLINIC.name}外觀`} loading="lazy" />}
+  <p class="nm">{AUTHOR.title}</p>
+  <p class="sp">{AUTHOR.specialty}</p>
+  <p class="cl">{CLINIC.name}</p>
+  <p><a href={CLINIC.map}>{CLINIC.address}</a></p>
+  <p>電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
+  <p class="bt"><a class="btn cta" href={CLINIC.booking}>線上預約</a><a class="btn-line" href={url('/about/')}>專長與門診時間</a></p>
+</section>
+<style>
+  .card { padding: 24px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); font-size: 16px; line-height: 1.7; text-align: center; }
+  .card img { display: block; width: 100%; max-width: 240px; margin: 0 auto 12px; border-radius: 10px; }
+  .card p { margin: 2px 0; }
+  .nm { font-size: 19px; font-weight: 700; color: var(--ink); }
+  .sp { color: var(--muted); font-size: 15px; }
+  .cl { margin-top: 10px !important; font-weight: 700; color: var(--ink); }
+  .bt { display: grid; gap: 8px; margin-top: 16px !important; }
+  .bt a { justify-content: center; }
+</style>

@@ -1,0 +1,17 @@
+---
+// 主欄＋右側欄。1024px 以上左右兩欄，側欄寬 300px；以下單欄，側欄排在最後
+import Sidebar from './Sidebar.astro';
+const { topics = true } = Astro.props as { topics?: boolean };
+---
+<div class="with-side">
+  <div class="mc"><slot /></div>
+  <aside class="sc" aria-label="側欄"><Sidebar topics={topics} /></aside>
+</div>
+<style>
+  .with-side { max-width: 720px; margin: 0 auto; }
+  .sc { margin-top: 48px; }
+  @media (min-width: 1024px) {
+    .with-side { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; }
+    .sc { margin-top: 40px; }
+  }
+</style>

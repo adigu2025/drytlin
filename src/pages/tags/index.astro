@@ -1,13 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
+import WithSide from '../../components/WithSide.astro';
 import { url } from '../../site';
 import { allPosts } from '../../posts';
 const counts = new Map<string, number>();
 for (const p of await allPosts()) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
 const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'));
 ---
-<Base title="標籤" description="依標籤瀏覽林彥廷醫師的衛教文章。">
+<Base title="標籤" description="依標籤瀏覽林彥廷醫師的衛教文章。" wide>
+  <WithSide>
   <h1>標籤</h1>
   <p>{tags.map(([t, n]) => <a class="tag big" href={url(`/tags/${t}/`)}>{t}（{n}）</a>)}</p>
+  </WithSide>
 </Base>
 <style>.big { font-size: 17px; padding: 4px 14px; }</style>

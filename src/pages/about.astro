@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import WithSide from '../components/WithSide.astro';
 import { AUTHOR, CLINIC, LINKS } from '../site';
 ---
-<Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`}>
+<Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
+  <WithSide>
   <h1>{AUTHOR.title}</h1>
   <p class="muted">{AUTHOR.en}｜{AUTHOR.specialty}</p>
   <p>{AUTHOR.intro}</p>
@@ -15,6 +17,7 @@ import { AUTHOR, CLINIC, LINKS } from '../site';
   <h2>門診與預約</h2>
   <p>{CLINIC.name}｜{CLINIC.address}（<a href={CLINIC.map}>地圖</a>）｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
   <p>門診時間、臨時停診與代診，請以線上預約頁的公告為準。</p>
-  <p class="row"><a class="btn" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
+  <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
+  </WithSide>
 </Base>
 <style>.row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }</style>

@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import WithSide from '../components/WithSide.astro';
 import Search from 'site-theme/Search.astro';
 ---
-<Base title="站內搜尋" description="搜尋林彥廷醫師的衛教文章。">
+<Base title="站內搜尋" description="搜尋林彥廷醫師的衛教文章。" wide>
+  <WithSide>
   <h1>站內搜尋</h1>
   <Search />
+  </WithSide>
 </Base>

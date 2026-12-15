@@ -1,0 +1,38 @@
+---
+// 右側欄（借鑑原 Blogger）：醫師名片卡、依主題找文章、標籤。電腦版在右邊，手機版排在內容後面
+import ClinicCard from './ClinicCard.astro';
+import { TOPICS, url } from '../site';
+import { allPosts } from '../posts';
+const { topics = true } = Astro.props as { topics?: boolean };
+const posts = await allPosts();
+const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
+const tagCount = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+const tags = [...tagCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant')).slice(0, 20);
+---
+<div class="sb" data-pagefind-ignore>
+  <ClinicCard />
+  {topics && (
+    <section>
+      <p class="st">主題</p>
+      <ul class="tp">{TOPICS.map((t) => <li><a href={url(`/topics/${t.id}/`)}>{t.name}</a><span>{count(t.id)}</span></li>)}</ul>
+    </section>
+  )}
+  {tags.length > 0 && (
+    <section>
+      <p class="st">標籤</p>
+      <p class="tg">{tags.map(([t]) => <a class="tag" href={url(`/tags/${t}/`)}>{t}</a>)}</p>
+    </section>
+  )}
+</div>
+<style>
+  .sb { display: grid; gap: 28px; }
+  .st { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--ink); padding-bottom: 6px; border-bottom: 2px solid var(--gold); }
+  .tp { list-style: none; margin: 0; padding: 0; font-size: 16px; }
+  .tp li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .tp a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .tp a:hover { text-decoration: underline; }
+  .tp span { align-self: center; color: var(--muted); font-size: 15px; }
+  .tg { margin: 0; }
+  .tg .tag { display: inline-flex; align-items: center; min-height: 36px; }
+</style>
