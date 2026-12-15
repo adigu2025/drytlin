@@ -43,28 +43,29 @@ const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
   </WithSide>
 </Base>
 <style>
-  .hero { margin: 32px 0 8px; padding: 32px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  /* 閱讀版：主標題區不做浮起卡片，改成紙面上的標題加細線分隔；文章與主題標題用內文深色，滑過才轉連結色 */
+  .hero { margin: 40px 0 8px; padding: 0 0 36px; border-bottom: 1px solid var(--line); }
   .hero :global(h1) { margin: 0; }
-  .tagline { margin: 14px 0 0; font-size: 19px; color: var(--text); }
-  .aff { margin: 4px 0 24px; color: var(--muted); font-size: 16px; }
+  .tagline { margin: 16px 0 0; font-size: 19px; line-height: 1.8; color: var(--text); max-width: 36em; }
+  .aff { margin: 6px 0 28px; color: var(--muted); font-size: 16px; }
   .cta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .latest, .topics { list-style: none; padding: 0; margin: 0; }
-  .latest li { display: grid; grid-template-columns: 11em 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .latest time { font-size: 15px; font-weight: 700; color: var(--muted); padding-top: 3px; }
-  .latest a { font-weight: 700; text-decoration: none; }
-  .latest a:hover { text-decoration: underline; }
-  .more { margin: 16px 0 0; font-size: 16px; }
+  .latest li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .latest time { font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+  .latest a, .topics a { color: var(--ink); font-weight: 600; line-height: 1.6; text-decoration: none; }
+  .latest a:hover, .topics a:hover { color: var(--link); text-decoration: underline; }
+  .more { margin: 20px 0 0; font-size: 16px; }
   .topics { display: grid; gap: 0 40px; }
-  .topics li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .topics a { font-size: 19px; font-weight: 700; text-decoration: none; }
-  .topics a:hover { text-decoration: underline; }
+  .topics li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .topics a { font-size: 19px; }
   .topics .c { margin-left: 12px; font-size: 15px; color: var(--muted); }
-  .topics p { margin: 4px 0 0; font-size: 16px; line-height: 1.7; }
+  .topics p { margin: 6px 0 0; font-size: 16px; line-height: 1.8; color: var(--text); }
   @media (min-width: 1024px) {
-    .hero { margin-top: 40px; padding: 44px 40px; }
+    .hero { margin-top: 56px; }
     .topics { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) {
-    .latest li { grid-template-columns: 1fr; }
+    .hero { margin-top: 28px; padding-bottom: 28px; }
+    .latest li { grid-template-columns: 1fr; padding: 14px 0; }
   }
 </style>

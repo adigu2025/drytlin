@@ -6,8 +6,7 @@ import { AUTHOR, CLINIC, LINKS } from '../site';
 <Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
   <WithSide>
   <h1>{AUTHOR.title}</h1>
-  <p class="muted">{AUTHOR.en}｜{AUTHOR.specialty}</p>
-  <p>{AUTHOR.intro}</p>
+  <p class="muted">{AUTHOR.en}｜{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
   <h2>學經歷</h2>
   <ul>{AUTHOR.education.map((x) => <li>{x}</li>)}</ul>
   <h2>專科資格與學會</h2>
