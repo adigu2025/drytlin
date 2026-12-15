@@ -6,6 +6,23 @@ Astro 靜態網站。push 到 `main`，GitHub Actions 會自動建置並發布�
 
 ## 發一篇新文章
 
+YT 說「發布到網站」時，Claude 照這四步做（個人網站是主平台，Blogger 只做分流）：
+
+1. 在內容包的 Blog 段（或衛教文章）要放圖的地方，各寫一段 `【圖卡 N：圖片說明】`。N 是圖卡匯出資料夾裡依檔名排序的第 N 張；說明格式「圖卡：主標，重點數字」，從內容包「逐張文字」寫。
+2. 執行發布程式（在 drytlin 資料夾）：
+
+```
+node scripts/publish.mjs "../社群文案/內容包/<檔名>.md" --slug <英文網址> --topic <主題代碼> --desc "<搜尋說明>" --images "../社群文案圖卡匯出/<內容包檔名>" --tags 標籤1,標籤2
+```
+
+   程式會取 Blog 段、第一個大標當標題、拿掉簽名檔（網站有作者框）、圖片轉 WebP、第一張做封面與 1200×630 分享圖。永久連結、主題代碼、搜尋說明、圖片說明、待補字樣有任何一項不合格，整篇不寫入。同名文章已存在也會擋下，改舊文直接改它的 `index.md`。
+3. `npm run build` 沒有錯誤，用預覽看過文章頁。
+4. commit、push，約 2 分鐘上線。Blogger 版發布後把網址補進前置資料 `blogger:`，Threads 發出後補 `threads:`。
+
+改發布程式前先在 `scripts/publish.test.mjs` 加會失敗的案例，跑 `node scripts/publish.test.mjs`，最後一行要是「全部通過」。
+
+### 手動新增（程式之外的做法）
+
 1. 在 `src/content/posts/` 新增一個資料夾，名稱就是網址（英文小寫與連字號，例如 `fatty-liver-diet`）。
 2. 資料夾裡放 `index.md` 和圖片（WebP，寬度 1600px 以內）。
 3. `index.md` 開頭的前置資料：
