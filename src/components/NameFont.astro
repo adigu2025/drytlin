@@ -1,0 +1,8 @@
+---
+// 姓名用明體：只向 Google Fonts 下載「林彥廷醫師」這幾個字（數 KB），首頁與關於醫師共用；載不到就用系統明體
+import { AUTHOR } from '../site';
+const text = encodeURIComponent(AUTHOR.title.replace(/\s/g, ''));
+---
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=${text}`} />

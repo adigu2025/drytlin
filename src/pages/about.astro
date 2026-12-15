@@ -1,22 +1,55 @@
 ---
+// 關於醫師：不放右側欄（名片卡與本頁「門診與預約」重複），用整個版面寬度
+// 版面目標：1440×900 視窗不必捲動就看完；手機依序單欄
 import Base from '../layouts/Base.astro';
-import WithSide from '../components/WithSide.astro';
+import NameFont from '../components/NameFont.astro';
 import { AUTHOR, CLINIC, LINKS } from '../site';
 ---
 <Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
-  <WithSide>
-  <h1>{AUTHOR.title}</h1>
-  <p class="muted">{AUTHOR.en}｜{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
-  <h2>學經歷</h2>
-  <ul>{AUTHOR.education.map((x) => <li>{x}</li>)}</ul>
-  <h2>專科資格與學會</h2>
-  <ul>{AUTHOR.boards.map((x) => <li>{x}</li>)}</ul>
-  <h2>看診專長</h2>
-  {AUTHOR.expertise.map(([h, d]) => <><h3>{h}</h3><p>{d}</p></>)}
-  <h2>門診與預約</h2>
-  <p>{CLINIC.name}｜{CLINIC.address}（<a href={CLINIC.map}>地圖</a>）｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
-  <p>門診時間、臨時停診與代診，請以線上預約頁的公告為準。</p>
-  <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
-  </WithSide>
+  <Fragment slot="head"><NameFont /></Fragment>
+  <header class="top">
+    <h1>{AUTHOR.title}</h1>
+    <p class="sub">{AUTHOR.en}｜{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
+  </header>
+  <div class="row3">
+    <section><h2>學經歷</h2><ul>{AUTHOR.education.map((x) => <li>{x}</li>)}</ul></section>
+    <section><h2>專科資格與學會</h2><ul>{AUTHOR.boards.map((x) => <li>{x}</li>)}</ul></section>
+    <section>
+      <h2>門診與預約</h2>
+      <p>{CLINIC.name}<br /><a href={CLINIC.map}>{CLINIC.address}</a><br />電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
+      <p class="note">門診時間、臨時停診與代診，以線上預約頁的公告為準。</p>
+      <p class="bt"><a class="btn cta" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
+    </section>
+  </div>
+  <section>
+    <h2>看診專長</h2>
+    <div class="row3 ex">{AUTHOR.expertise.map(([h, d]) => <div><h3>{h}</h3><p>{d}</p></div>)}</div>
+  </section>
 </Base>
-<style>.row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }</style>
+<style>
+  .top { margin: 22px 0 0; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; color: var(--ink); }
+  .sub { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
+  h2 { margin: 26px 0 8px; font-size: 21px; }
+  h2::after { margin-top: 8px; }
+  h3 { margin: 0 0 4px; font-size: 18px; }
+  ul { margin: 0; padding-left: 1.2em; font-size: 16px; line-height: 1.75; }
+  p { margin: 0; font-size: 16px; line-height: 1.75; }
+  .note { margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .bt { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 12px; }
+  .ex p { color: var(--text); }
+  .row3 { display: grid; gap: 0 40px; }
+  .ex { gap: 16px 40px; }
+  @media (min-width: 640px) {
+    .row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .top { margin-top: 20px; padding-bottom: 16px; }
+    h1 { font-size: 32px; }
+    .sub { font-size: 15px; }
+    h2 { margin-top: 24px; font-size: 20px; }
+  }
+</style>
