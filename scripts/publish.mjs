@@ -24,9 +24,10 @@ if (!src || !fs.existsSync(src)) {
   process.exit(1);
 }
 
-// 1. 取出 Blog 段：內容包取「### Blog」到下一個「### 」；一般文章去掉前置資料
+// 1. 取出 Blog 段：內容包取「### Blog」到下一個內容包段落（### Threads／IG／FB…，或 ## 大節）；
+//    Blog 裡「## 常見問題」底下的 ### 問題不算段落結尾。一般文章去掉前置資料
 let text = fs.readFileSync(src, 'utf8').replace(/\r/g, '');
-const blog = text.match(/^### Blog\n([\s\S]*?)(?=^### |(?![\s\S]))/m);
+const blog = text.match(/^### Blog\n([\s\S]*?)(?=^### (?:Threads|IG|FB|Instagram|Facebook|設計紀錄|逐張文字|要重繪的圖|已依審稿修改|版型總覽|換算對照)|^## [一二三四五六七八九十]+、|(?![\s\S]))/m);
 if (blog) text = blog[1];
 else text = text.replace(/^---\n[\s\S]*?\n---\n/, '');
 text = text.trim();

@@ -66,6 +66,10 @@ check('圖片轉成 WebP', meta.format === 'webp', JSON.stringify(meta));
 const og = r.ok ? await sharp(path.join(tmp, 'og/cold-snare.jpg')).metadata() : {};
 check('分享圖 1200×630', og.width === 1200 && og.height === 630, JSON.stringify(og));
 
+r = run(pack(good + '\n\n## 常見問題\n\n### 冷切比較安全嗎？\n\n常見問題的答案。\n\n## 參考文獻\n\n1. 文獻一。'), ['--slug', 'faq-article', ...base]);
+const md3 = r.ok ? fs.readFileSync(path.join(tmp, 'posts/faq-article/index.md'), 'utf8') : '';
+check('Blog 段裡的 ### 常見問題不會截斷文章', md3.includes('### 冷切比較安全嗎？') && md3.includes('文獻一') && !md3.includes('Threads 版不應出現'), r.out + md3);
+
 r = run(pack(good), ['--slug', 'cold-snare', ...base]);
 check('同名文章已存在就擋下，避免蓋掉', !r.ok && r.out.includes('已存在'), r.out);
 
