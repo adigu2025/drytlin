@@ -2,7 +2,6 @@
 title: "幽門桿菌除菌後，怎麼確認有沒有除乾淨？"
 description: "療程結束後要再驗一次。停用胃藥（PPI）2 週、抗生素與鉍劑 4 週後，再用呼氣測試、糞便抗原或胃鏡切片確認。"
 date: 2025-01-21
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["胃"]
 cover: ./01.webp

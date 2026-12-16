@@ -2,7 +2,6 @@
 title: "影像強化內視鏡是什麼？NBI、BLI 有什麼不同？"
 description: "影像強化內視鏡（image enhanced endoscopy，IEE）是改變光源與焦距，讓微血管與黏膜結構更清楚。"
 date: 2024-04-14
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["內視鏡檢查"]
 cover: ./01.webp

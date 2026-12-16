@@ -2,7 +2,6 @@
 title: "腎盂腎炎，抗生素要用多久？"
 description: "門診常聽到：「泌尿道感染，抗生素是不是多吃幾天比較保險？」"
 date: 2026-12-07
-updated: 2026-12-07
 topic: beyond
 tags: ["論文導讀"]
 cover: ./01.webp

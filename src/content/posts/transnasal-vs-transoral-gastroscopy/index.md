@@ -2,7 +2,6 @@
 title: "胃鏡要選經口還是經鼻？"
 description: "只看舒適度，經鼻細徑內視鏡最不容易噁心。"
 date: 2022-11-27
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["內視鏡檢查"]
 cover: ./01.webp

@@ -2,7 +2,6 @@
 title: "吞嚥越來越不順，要做胃鏡嗎？"
 description: "要。吞嚥困難持續、越來越嚴重，就該做胃鏡。這位沒有菸酒檳榔習慣的病人，胃鏡看到的是食道下緣到賁門的腫瘤。"
 date: 2024-12-07
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["食道"]
 cover: ./01.webp

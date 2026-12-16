@@ -2,7 +2,6 @@
 title: "闌尾炎可以不開刀，用大腸鏡治療嗎？"
 description: "部分單純的急性闌尾炎可以考慮。內視鏡逆行闌尾炎治療（ERAT）用大腸鏡清除闌尾裡的阻塞並沖洗，可以保留闌尾。"
 date: 2025-02-05
-updated: 2026-12-02
 topic: colonoscopy
 tags: ["內視鏡檢查"]
 cover: ./01.webp

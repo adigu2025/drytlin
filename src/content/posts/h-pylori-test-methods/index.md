@@ -2,7 +2,6 @@
 title: "怎麼檢查有沒有幽門桿菌？"
 description: "檢查幽門桿菌有 5 種方法：碳 13 尿素吹氣、糞便抗原、抽血驗抗體這 3 種不必做胃鏡；另外 2 種要在胃鏡時夾取組織。"
 date: 2024-08-05
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["幽門桿菌","胃"]
 cover: ./01.webp

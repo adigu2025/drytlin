@@ -2,7 +2,6 @@
 title: "胃食道逆流可以用胃鏡治療嗎？"
 description: "可以。抗逆流黏膜介入治療（ARMI）是用胃鏡處理食道與胃交界處的黏膜，加強擋住胃酸的能力。"
 date: 2026-05-14
-updated: 2026-12-10
 topic: gi-symptoms
 tags: ["內視鏡檢查","胃食道逆流","食道"]
 cover: ./01.webp

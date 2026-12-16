@@ -2,7 +2,6 @@
 title: "肝指數異常，會是脂肪肝嗎？"
 description: "常常是。肝指數（AST、ALT）上升的原因很多，排除病毒性肝炎、自體免疫性肝炎與藥物影響後，代謝性脂肪肝病是常見的原因。"
 date: 2024-02-15
-updated: 2026-12-02
 topic: liver
 tags: ["肝"]
 blogger: https://yantinglinmd.blogspot.com/2024/02/blog-post_69.html

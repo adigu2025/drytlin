@@ -2,7 +2,6 @@
 title: "液態切片是什麼？抽血驗 ctDNA 可以取代大腸鏡嗎？"
 description: "液態切片是抽血偵測腫瘤釋放到血液中的 DNA 片段，也就是循環腫瘤 DNA（ctDNA）。"
 date: 2026-08-18
-updated: 2026-12-10
 topic: colonoscopy
 tags: ["大腸","癌症篩檢"]
 cover: ./01.webp

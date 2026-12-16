@@ -2,7 +2,6 @@
 title: "吞東西卡卡、體重變輕，會是食道癌嗎？"
 description: "吞嚥困難、胸痛、體重明顯減輕，可能是食道癌的警訊。出現這些症狀，請盡快安排胃鏡檢查，不要拖延。"
 date: 2025-04-23
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["內視鏡檢查","食道"]
 cover: ./01.webp

@@ -2,7 +2,6 @@
 title: "肝癌指數 AFP 和 PIVKA-II 有什麼不同？"
 description: "AFP（甲型胎兒蛋白）和 PIVKA-II 都是肝細胞癌的血液指標。"
 date: 2024-07-01
-updated: 2026-12-02
 topic: liver
 tags: ["肝"]
 cover: ./01.webp

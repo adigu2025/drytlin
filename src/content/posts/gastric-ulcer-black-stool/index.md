@@ -2,7 +2,6 @@
 title: "上腹痛又解黑便，會是胃潰瘍嗎？"
 description: "有可能。上腹痛合併黑色、像柏油一樣的大便，可能是胃潰瘍出血，要盡快就醫，多半需要做胃鏡確認。"
 date: 2025-09-08
-updated: 2026-12-02
 topic: gi-symptoms
 tags: ["消化性潰瘍","胃"]
 cover: ./01.webp

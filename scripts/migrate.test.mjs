@@ -96,7 +96,7 @@ const map = JSON.parse(fs.readFileSync('scripts/blogger-map.json', 'utf8'));
 t('blogger-map.json 本身格式正確', () => assert.deepEqual(checkMap(map), []));
 const posts = fs.readdirSync('src/content/posts').map((slug) => {
   const md = fs.readFileSync(path.join('src/content/posts', slug, 'index.md'), 'utf8');
-  return { slug, blogger: md.match(/^blogger: (\S+)$/m)?.[1], tags: JSON.parse(md.match(/^tags: (.+)$/m)?.[1] || '[]') };
+  return { slug, blogger: md.match(/^blogger: (\S+)$/m)?.[1], tags: JSON.parse(md.match(/^tags: (.+)$/m)?.[1] || '[]'), updated: md.match(/^updated: (.+)$/m)?.[1] };
 });
 t('標籤合併：肥胖併入減重、刪掉「一般」、不重複（YT 2026-12-16）', () => {
   assert.deepEqual(normTags(['減重', '肥胖', '論文導讀']), ['減重', '論文導讀']);
@@ -112,6 +112,9 @@ t('每篇至少一個標籤；對照表指定 tags 的照用', () => {
     const p = posts.find((x) => x.slug === m.slug);
     if (p) assert.deepEqual(p.tags, m.tags, `${m.slug} 沒有照對照表的 tags`);
   }
+});
+t('搬來的文章只顯示 Blogger 原始發布日，不寫 updated（YT 2026-12-16）', () => {
+  for (const p of posts.filter((x) => x.blogger)) assert.equal(p.updated, undefined, `${p.slug} 還有 updated: ${p.updated}`);
 });
 t('對照表每一筆都有文章，舊網址一致', () => {
   for (const m of map) {

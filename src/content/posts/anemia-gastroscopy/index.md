@@ -2,7 +2,6 @@
 title: "長期貧血又頭暈，為什麼醫師要安排胃鏡？"
 description: "停經後的女性或男性，如果出現慢性貧血，我會評估安排消化道內視鏡檢查。目的是排除腫瘤這類會慢慢出血的疾病。"
 date: 2024-02-15
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["胃"]
 cover: ./01.webp

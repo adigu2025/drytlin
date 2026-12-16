@@ -2,7 +2,6 @@
 title: "痔瘡出血，一定要開刀嗎？"
 description: "門診常有人一坐下就問：「醫師，我痔瘡流血好幾個月了，是不是要開刀？」"
 date: 2026-10-21
-updated: 2026-12-02
 topic: gi-symptoms
 tags: ["痔瘡","肛門","論文導讀"]
 cover: ./01.webp

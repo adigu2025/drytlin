@@ -2,7 +2,6 @@
 title: "消化性潰瘍要怎麼治療？藥要吃多久？"
 description: "治療以質子幫浦抑制劑（PPI）為主，多數潰瘍在 4 週內癒合，大於 2 公分的潰瘍可能需要 8 週。有幽門桿菌要除菌，止痛藥引起的要先停藥。"
 date: 2025-02-23
-updated: 2026-12-02
 topic: gi-symptoms
 tags: ["胃"]
 cover: ./01.webp

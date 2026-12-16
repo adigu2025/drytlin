@@ -293,7 +293,7 @@ async function main() {
       `title: ${JSON.stringify(title)}`,
       `description: ${JSON.stringify(description)}`,
       `date: ${e.published.$t.slice(0, 10)}`,
-      `updated: ${r.updated || e.updated.$t.slice(0, 10)}`,
+      // 只寫 Blogger 原始發布日，不寫 updated（YT 2026-12-16）
       `topic: ${topic}`,
       `tags: ${JSON.stringify(m.tags || normTags(tagsOf(e)))}`,
       ...(bufs.length ? [`cover: ./${names[0]}`, `coverAlt: ${JSON.stringify(r.images[0].alt || title)}`] : []),

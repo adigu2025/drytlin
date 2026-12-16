@@ -2,7 +2,6 @@
 title: "心血管風險低，降血壓還有幫助嗎？"
 description: "血壓偏高，但沒有糖尿病、沒有中風過，降血壓還有好處嗎？"
 date: 2026-11-26
-updated: 2026-11-26
 topic: beyond
 tags: ["心血管","論文導讀","高血壓"]
 cover: ./01.webp

@@ -2,7 +2,6 @@
 title: "胃鏡有多粗（細）？檢查時該怎麼選？"
 description: "極細胃鏡外徑 5.8 mm，標準胃鏡 9.6 mm。說明胃鏡粗細與經口、經鼻怎麼選。"
 date: 2026-08-28
-updated: 2026-12-10
 topic: gastroscopy
 tags: ["內視鏡檢查","胃"]
 cover: ./01.webp

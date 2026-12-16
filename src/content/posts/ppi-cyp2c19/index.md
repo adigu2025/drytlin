@@ -2,7 +2,6 @@
 title: "同樣是胃藥，為什麼每個人效果不一樣？"
 description: "同一種胃藥，每個人效果不同，主要原因是肝臟代謝藥物的酵素 CYP2C19 由基因決定，每個人的活性差很多。"
 date: 2026-06-24
-updated: 2026-12-10
 topic: gi-symptoms
 tags: ["胃","胃食道逆流"]
 cover: ./01.webp

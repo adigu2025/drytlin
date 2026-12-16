@@ -2,7 +2,6 @@
 title: "肥胖，是意志力不夠嗎？"
 description: "2026 年 11 月，JAMA 刊出一份肥胖高峰會報告，結論是：肥胖是一種慢性病，不是意志力不足造成的。"
 date: 2026-11-22
-updated: 2026-12-03
 topic: obesity
 tags: ["減重","論文導讀"]
 cover: ./01.webp

@@ -64,7 +64,7 @@ jsonld.push(...faqLd(faq));
   <article data-pagefind-body>
     <Title text={d.title} />
     <p class="byline">
-      <a href={url('/about/')}>{AUTHOR.title}</a>撰寫｜最後更新 <time datetime={(d.updated ?? d.date).toISOString().slice(0, 10)}>{fmtDate(d.updated ?? d.date)}</time>
+      <a href={url('/about/')}>{AUTHOR.title}</a>撰寫｜{d.updated ? '最後更新' : '發布於'} <time datetime={(d.updated ?? d.date).toISOString().slice(0, 10)}>{fmtDate(d.updated ?? d.date)}</time>
     </p>
     <div class="toc-inline"><Toc headings={headings} /></div>
     <div class="body num-h2"><Content /></div>

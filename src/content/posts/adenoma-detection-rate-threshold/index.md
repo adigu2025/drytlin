@@ -2,7 +2,6 @@
 title: "腺瘤偵測率越高越好？Gut 研究：過了 34%，好處開始趨緩"
 description: "大腸鏡醫師的腺瘤偵測率（ADR）越高，病人之後得到大腸癌的機會越低，這件事很確定。"
 date: 2026-10-12
-updated: 2026-12-10
 topic: colonoscopy
 tags: ["內視鏡檢查","大腸","論文導讀"]
 cover: ./01.webp

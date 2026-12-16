@@ -2,7 +2,6 @@
 title: "冷圈切除瘜肉是怎麼做的？"
 description: "冷圈切除是用金屬圈套住瘜肉、不通電直接切下，傷口乾淨、出血少，是小瘜肉最常用的切除方法。"
 date: 2025-09-16
-updated: 2026-12-02
 topic: colonoscopy
 tags: ["內視鏡檢查","大腸","瘜肉"]
 cover: ./01.webp

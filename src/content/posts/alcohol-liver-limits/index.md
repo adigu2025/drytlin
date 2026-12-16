@@ -2,7 +2,6 @@
 title: "喝酒傷肝要喝多少才算？酒精性肝病怎麼檢查？"
 description: "酒精性肝病早期幾乎沒有症狀，等到黃疸、腹水才就醫，往往已經是晚期。"
 date: 2026-07-09
-updated: 2026-12-10
 topic: liver
 tags: ["肝","酒精"]
 cover: ./01.webp

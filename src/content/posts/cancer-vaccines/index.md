@@ -2,7 +2,6 @@
 title: "癌症疫苗現在打得到嗎？JAMA 回顧重點整理"
 description: "目前確定能減少癌症的疫苗，是 B 肝疫苗和 HPV 疫苗，它們擋的是病毒感染，間接減少肝癌、子宮頸癌等癌症。"
 date: 2026-09-24
-updated: 2026-12-10
 topic: beyond
 tags: ["癌症篩檢","論文導讀"]
 cover: ./01.webp

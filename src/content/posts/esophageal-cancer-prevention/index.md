@@ -2,7 +2,6 @@
 title: "食道癌可以預防嗎？哪些人要特別注意？"
 description: "可以降低風險。最重要的是戒菸、戒酒、戒檳榔，避免喝太燙的飲料；高風險族群再和醫師討論定期做胃鏡。"
 date: 2025-04-27
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["癌症篩檢","食道"]
 cover: ./01.webp

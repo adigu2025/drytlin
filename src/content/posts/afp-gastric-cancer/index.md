@@ -2,7 +2,6 @@
 title: "AFP 上升但肝臟沒有腫瘤，可能是胃癌嗎？"
 description: "有可能。少數胃癌病人血中 AFP 上升，詳細檢查卻沒有肝臟病灶，其中一種是胃肝樣腺癌（GHA）。這種胃癌很少見，容易轉移到淋巴結與肝臟。"
 date: 2024-07-04
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["胃"]
 cover: ./01.webp

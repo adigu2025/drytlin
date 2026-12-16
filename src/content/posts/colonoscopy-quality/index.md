@@ -2,7 +2,6 @@
 title: "怎樣才算一次好的大腸鏡？台灣與國際指引的四個條件"
 description: "整理國際指引：腸道清潔、到達盲腸、退鏡時間、腺瘤偵測率等大腸鏡品質條件。"
 date: 2026-10-07
-updated: 2026-12-10
 topic: colonoscopy
 tags: ["內視鏡檢查","大腸"]
 cover: ./01.webp

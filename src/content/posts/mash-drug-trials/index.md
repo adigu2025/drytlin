@@ -2,7 +2,6 @@
 title: "脂肪肝炎有藥可以治了嗎？五個關鍵試驗一次看懂"
 description: "代謝功能障礙相關脂肪性肝炎（MASH，舊稱 NASH）過去只能靠飲食和運動。"
 date: 2026-10-01
-updated: 2026-12-10
 topic: liver
 tags: ["肝","脂肪肝","論文導讀"]
 cover: ./01.webp

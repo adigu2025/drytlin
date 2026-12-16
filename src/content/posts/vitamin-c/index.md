@@ -2,7 +2,6 @@
 title: "維生素 C 要額外補充嗎？吃多少才夠？"
 description: "大多數人每天吃兩份水果、三份蔬菜，就能攝取足夠的維生素 C，不需要額外吃高劑量補充品。"
 date: 2025-10-01
-updated: 2026-12-02
 topic: beyond
 tags: ["營養保健"]
 cover: ./01.webp

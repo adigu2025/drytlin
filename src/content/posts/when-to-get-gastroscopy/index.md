@@ -2,7 +2,6 @@
 title: "為什麼要做胃鏡？哪些症狀該檢查？"
 description: "吞嚥越來越不順、解黑便或吐血、體重莫名減輕、貧血、反覆嘔吐，或家人得過胃癌，這些情況要盡快安排胃鏡。"
 date: 2026-12-15
-updated: 2026-12-15
 topic: gastroscopy
 tags: ["內視鏡檢查","胃"]
 cover: ./01.webp

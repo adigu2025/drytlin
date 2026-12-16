@@ -2,7 +2,6 @@
 title: "染色內視鏡是什麼？怎麼讓早期病灶更容易看見？"
 description: "染色內視鏡是在檢查中噴灑染劑，利用正常黏膜和腫瘤細胞對染劑的反應不同，讓病灶的表面與邊界更清楚。"
 date: 2024-04-12
-updated: 2026-12-02
 topic: gastroscopy
 tags: ["內視鏡檢查"]
 cover: ./01.webp

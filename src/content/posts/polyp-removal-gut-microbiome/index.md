@@ -2,7 +2,6 @@
 title: "瘜肉切掉就沒事了嗎？切除十年後的腸道菌相研究"
 description: "大腸腺瘤切掉了，讓瘜肉長出來的腸道環境不會跟著消失。"
 date: 2026-09-06
-updated: 2026-12-10
 topic: colonoscopy
 tags: ["內視鏡檢查","大腸","瘜肉"]
 cover: ./01.webp

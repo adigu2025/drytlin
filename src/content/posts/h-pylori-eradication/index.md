@@ -2,7 +2,6 @@
 title: "驗到幽門桿菌，一定要除菌嗎？"
 description: "驗到幽門桿菌，原則上都建議除菌，除非你有用藥上的禁忌。"
 date: 2026-10-27
-updated: 2026-12-10
 topic: gastroscopy
 tags: ["幽門桿菌","胃","論文導讀"]
 cover: ./01.webp

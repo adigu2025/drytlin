@@ -2,7 +2,6 @@
 title: "有脂肪肝，40 歲就要做大腸癌篩檢嗎？2026 年 Gut 國際共識"
 description: "有脂肪肝的人，大腸癌風險比較高。"
 date: 2026-10-05
-updated: 2026-12-10
 topic: liver
 tags: ["大腸","肝","脂肪肝","論文導讀"]
 cover: ./01.webp

@@ -2,7 +2,6 @@
 title: "大腸鏡做完，多久要再做一次？"
 description: "要看這次的結果。腸道清乾淨、完整檢查、瘜肉都切除的前提下，瘜肉越多、越大，下次大腸鏡的間隔越短。"
 date: 2024-03-17
-updated: 2026-12-02
 topic: colonoscopy
 tags: ["內視鏡檢查","大腸"]
 cover: ./01.webp

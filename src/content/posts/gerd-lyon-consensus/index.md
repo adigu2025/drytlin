@@ -2,7 +2,6 @@
 title: "胃食道逆流怎麼確診？里昂共識 2.0 的診斷流程"
 description: "胃食道逆流怎麼確診？整理里昂共識 2.0：胃鏡、24 小時酸鹼監測與症狀怎麼一起判讀。"
 date: 2024-06-03
-updated: 2026-12-02
 topic: gi-symptoms
 tags: ["食道"]
 cover: ./01.webp

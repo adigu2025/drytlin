@@ -2,7 +2,6 @@
 title: "腸躁症怎麼吃？低腹敏飲食（low FODMAP diet）三階段"
 description: "低腹敏飲食可以減輕腸躁症的腸胃症狀、改善生活品質。做法分三階段：先吃低腹敏食物 4 至 6 週控制症狀，再一樣一樣試回高腹敏食物，最後找出自己的個人化飲食。"
 date: 2024-05-06
-updated: 2026-12-02
 topic: gi-symptoms
 tags: ["大腸"]
 cover: ./01.webp

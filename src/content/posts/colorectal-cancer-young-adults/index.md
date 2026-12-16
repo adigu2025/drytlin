@@ -2,7 +2,6 @@
 title: "年輕人也會得大腸癌嗎？"
 description: "會。台灣和其他國家一樣，大腸癌有年輕化的趨勢。年輕病人的症狀和痔瘡、腸躁症相似，有家族史、排便習慣改變或疑似出血，請盡早就醫。"
 date: 2024-12-19
-updated: 2026-12-02
 topic: colonoscopy
 tags: ["大腸"]
 cover: ./01.webp

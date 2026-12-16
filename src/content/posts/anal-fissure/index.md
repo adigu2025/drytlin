@@ -2,7 +2,6 @@
 title: "排便時肛門像刀割一樣痛，是肛裂嗎？"
 description: "排便時或排便後肛門劇痛，衛生紙上有鮮紅色血，很可能是肛裂。"
 date: 2025-06-01
-updated: 2026-12-02
 topic: gi-symptoms
 tags: ["肛門"]
 cover: ./01.webp
