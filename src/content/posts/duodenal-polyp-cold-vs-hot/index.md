@@ -6,6 +6,7 @@ topic: gastroscopy
 tags: ["胃","瘜肉","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：十二指腸瘜肉，冷切還是熱切？延遲出血冷切組 0／95 人、熱切組 39／206 人"
+blogger: https://yantinglinmd.blogspot.com/2026/12/duodenal-polyp-cold-hot-snare.html
 ---
 胃鏡檢查時，偶爾會在十二指腸看到瘜肉。要切的時候，常見兩種做法：冷切是圈套不通電、直接切下；熱切是圈套通電後切除。十二指腸的腸壁很薄、血管又多，切除後的出血與穿孔一直是我們最在意的事。
 
