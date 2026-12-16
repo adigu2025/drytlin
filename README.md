@@ -19,6 +19,18 @@ node scripts/publish.mjs "../社群文案/內容包/<檔名>.md" --slug <英文�
 3. `npm run build` 沒有錯誤，用預覽看過文章頁。
 4. commit、push，約 2 分鐘上線。Blogger 版發布後把網址補進前置資料 `blogger:`，Threads 發出後補 `threads:`。
 
+### 從 Blogger 發布版來（上線前，`/上架` 第 2 段用）
+
+網站文字以 YT 在 Blogger 上發布的版本為準（YT 2026-12-17），YT 可能在 Blogger 上改了順序或字句：
+
+```
+node scripts/from-blogger.mjs <Blogger 網址> --info
+node scripts/from-blogger.mjs <Blogger 網址> --alts "../社群文案/內容包/<檔名>.md" > 暫存.md
+node scripts/publish.mjs 暫存.md --slug … --topic … --desc … --tags … --images "../社群文案圖卡匯出/<內容包檔名>" --date <發布日> --blogger <Blogger 網址>
+```
+
+`--info` 給發布日。圖卡編號取自 Blogger 圖片檔名結尾的 -01、-02，圖片說明用 Blogger 的 alt，空的就從 `--alts` 檔的【圖卡 N：說明】補。帶 `--blogger` 時 publish.mjs 會順便補進 `scripts/blogger-map.json`。測試：`node scripts/from-blogger.test.mjs`。
+
 改發布程式前先在 `scripts/publish.test.mjs` 加會失敗的案例，跑 `node scripts/publish.test.mjs`，最後一行要是「全部通過」。
 
 ### 手動新增（程式之外的做法）

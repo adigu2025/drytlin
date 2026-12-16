@@ -1,0 +1,69 @@
+{
+ "feed": {
+  "entry": [
+   {
+    "id": {
+     "$t": "tag:blogger.com,1999:blog-4740397593786142149.post-303829356598883523"
+    },
+    "published": {
+     "$t": "2026-12-17T00:10:46.902+08:00"
+    },
+    "updated": {
+     "$t": "2026-12-17T00:10:46.902+08:00"
+    },
+    "category": [
+     {
+      "scheme": "http://www.blogger.com/atom/ns#",
+      "term": "內視鏡檢查"
+     },
+     {
+      "scheme": "http://www.blogger.com/atom/ns#",
+      "term": "胃"
+     },
+     {
+      "scheme": "http://www.blogger.com/atom/ns#",
+      "term": "論文導讀"
+     }
+    ],
+    "title": {
+     "type": "text",
+     "$t": "十二指腸瘜肉，冷切還是熱切？"
+    },
+    "content": {
+     "type": "html",
+     "$t": "<p>胃鏡檢查時，偶爾會在十二指腸看到瘜肉。要切的時候，常見兩種做法：冷切是圈套不通電、直接切下；熱切是圈套通電後切除。十二指腸的腸壁很薄、血管又多，切除後的出血與穿孔一直是我們最在意的事。</p><p>十二指腸瘜肉用冷切，延遲出血比熱切少。不過這個結論來自小型、非隨機的研究，證據等級還不高，還不能說冷切一定比較好。</p><p></p><p></p><div class=\"separator\" style=\"clear: both; text-align: center;\"><a href=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxFccRphyphenhyphenfXG8EPBrMMNjAgUBRPogLOC86_7VQ4RTmTxM_-CWRH9xzYKwjWHZJWqdT-f-H6iTtW_7o6_YPTa3_T5ZZWj0NPrRY2YxmmP6sOIIbuBzVvzR2laXDmAaaxImL0qDIQWyy0H7PKSkjNbjEqFDUogC08zuh_IQoLiY_OrevZlYPXXXjMDcOsIM/s1600/dr.ytlin-duodenal-polyp-cold-snare-01.jpg\" style=\"margin-left: 1em; margin-right: 1em;\"><img alt=\"\" data-original-height=\"1350\" data-original-width=\"1080\" height=\"640\" src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxFccRphyphenhyphenfXG8EPBrMMNjAgUBRPogLOC86_7VQ4RTmTxM_-CWRH9xzYKwjWHZJWqdT-f-H6iTtW_7o6_YPTa3_T5ZZWj0NPrRY2YxmmP6sOIIbuBzVvzR2laXDmAaaxImL0qDIQWyy0H7PKSkjNbjEqFDUogC08zuh_IQoLiY_OrevZlYPXXXjMDcOsIM/w512-h640/dr.ytlin-duodenal-polyp-cold-snare-01.jpg\" width=\"512\" /></a></div><br /><p></p><br /><p></p>\n<h2>這個研究做了什麼？</h2>\n<p>2024 年《Endoscopy International Open》一篇統合分析，合併 8 篇研究、共 470 人，處理的都是不在壺腹部（膽管與胰管開口）的十二指腸瘜肉。</p>\n<p>8 篇裡沒有隨機試驗，只有 3 篇直接比較冷切與熱切（1 篇前瞻、2 篇回溯），冷切 95 人、熱切 206 人；其餘研究只做冷切，共 169 人。</p>\n<p></p><p></p><div class=\"separator\" style=\"clear: both; text-align: center;\"><a href=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUd8p1roNwHT7lGk-lO1_TuwA-iKrtJDPvPC0zQUcsLEmziCDmnZ-0K-UxZ6R6v30JA9dWCrM-C4D_RHD-cGwwyvKfOcN3j_Ne_Eom_V5BXmQkiZ6Fp0RUOszKfx9687DIKcXUP5wIyIIlZGsU9OSlHOgc-XJms0bELR6I5tfLnE-rAblt_qtwfPcmII/s1600/dr.ytlin-duodenal-polyp-cold-snare-02.jpg\" style=\"margin-left: 1em; margin-right: 1em;\"><img alt=\"\" data-original-height=\"1350\" data-original-width=\"1080\" height=\"640\" src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHUd8p1roNwHT7lGk-lO1_TuwA-iKrtJDPvPC0zQUcsLEmziCDmnZ-0K-UxZ6R6v30JA9dWCrM-C4D_RHD-cGwwyvKfOcN3j_Ne_Eom_V5BXmQkiZ6Fp0RUOszKfx9687DIKcXUP5wIyIIlZGsU9OSlHOgc-XJms0bELR6I5tfLnE-rAblt_qtwfPcmII/w512-h640/dr.ytlin-duodenal-polyp-cold-snare-02.jpg\" width=\"512\" /></a></div><br /><p></p><br /><p></p>\n<h2>冷切和熱切，延遲出血差多少？</h2>\n<p>冷切組 95 人中沒有人延遲出血，熱切組 206 人中有 39 人。延遲出血是指切除後才發生的出血。合併計算的勝算比是 0.067（95% 信賴區間 0.013 至 0.35），差異達統計顯著。</p>\n<p>穿孔與復發，兩組的差異沒有達統計顯著：穿孔勝算比 0.31（0.05 至 2.87），復發勝算比 0.75（0.15 至 3.73）。</p>\n<p></p><p></p><div class=\"separator\" style=\"clear: both; text-align: center;\"><a href=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg_f711BKHPJib_rhn3w8C5Lyi4IocahHmFneJbqKMgxOcqmyi2oZbm8uD5jywZFkBlsjPuilRmBf8zPuWU8YYRVNtxf0ZUSXRSb-T8ZDTB4hkjU-h5_O7Us0AzsvM1wAO-6QayqebhhKV2FCqD_VxFDJ2JL1d3OAuaE5FpmzurnaX9rI6MOVpEP4I_I8/s1600/dr.ytlin-duodenal-polyp-cold-snare-03.jpg\" style=\"margin-left: 1em; margin-right: 1em;\"><img alt=\"\" data-original-height=\"1350\" data-original-width=\"1080\" height=\"640\" src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg_f711BKHPJib_rhn3w8C5Lyi4IocahHmFneJbqKMgxOcqmyi2oZbm8uD5jywZFkBlsjPuilRmBf8zPuWU8YYRVNtxf0ZUSXRSb-T8ZDTB4hkjU-h5_O7Us0AzsvM1wAO-6QayqebhhKV2FCqD_VxFDJ2JL1d3OAuaE5FpmzurnaX9rI6MOVpEP4I_I8/w512-h640/dr.ytlin-duodenal-polyp-cold-snare-03.jpg\" width=\"512\" /></a></div><br /><p></p><br /><p></p>\n<h2>有沒有隨機試驗？</h2>\n<p>有一篇，但它比的不是一般的熱切。2024 年《American Journal of Gastroenterology》一篇日本單一中心的隨機試驗，比較 12 mm 以下、不在壺腹部的表淺瘜肉，用冷切或水下 EMR（水下內視鏡黏膜切除術：腸腔灌水後，在水面下以通電圈套切除病灶）。</p>\n<p>冷切的手術時間中位數 1 分鐘，水下 EMR 是 12 分鐘。但冷切取下的組織，黏膜下層較薄（中位數 69 對 546 μm）；切緣沒有殘留、又切到足夠黏膜下層的比例，冷切 41.5%，水下 EMR 65.6%。總出血冷切 1.5%、水下 EMR 9.4%，差異未達統計顯著。</p>\n<p>換句話說，冷切比較快，但切得較淺。切緣與切下的組織是否足夠，是選擇切法時要考慮的一項，所以不是每一顆都適合冷切。</p>\n<p></p><p></p><div class=\"separator\" style=\"clear: both; text-align: center;\"><a href=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhekp_sVVnHPAEkijkxCRj_ea9_e3Rk_ZfT1ZB5jgw-w01qqFLUC6r6qItte8ju8USPE8Qy2RsYRInTCTA_-u2TuNBmmS2Sm_dgaKgMjblxG25QqYH2ynD4ohPhS0hHUDqzVyOvla9rupoe5eHfNLyvf-efO1zd9xAJd8D1fFLYuZnR7K03xwRkcRTsPE/s1600/dr.ytlin-duodenal-polyp-cold-snare-04.jpg\" style=\"margin-left: 1em; margin-right: 1em;\"><img alt=\"\" data-original-height=\"1350\" data-original-width=\"1080\" height=\"640\" src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhekp_sVVnHPAEkijkxCRj_ea9_e3Rk_ZfT1ZB5jgw-w01qqFLUC6r6qItte8ju8USPE8Qy2RsYRInTCTA_-u2TuNBmmS2Sm_dgaKgMjblxG25QqYH2ynD4ohPhS0hHUDqzVyOvla9rupoe5eHfNLyvf-efO1zd9xAJd8D1fFLYuZnR7K03xwRkcRTsPE/w512-h640/dr.ytlin-duodenal-polyp-cold-snare-04.jpg\" width=\"512\" /></a></div><br /><p></p><br /><p></p>\n<h2>這篇研究的限制</h2>\n<ul>\n<li>沒有隨機試驗，多是小型單中心回溯研究。冷切組的瘜肉可能本來就比較小，比較起來對冷切有利。</li>\n<li>併發症定義不一，穿孔與復發的事件很少，差異可能測不出來。</li>\n<li>追蹤 6 個月至 3 年不等，長期復發率還不清楚。</li>\n<li>作者自評證據品質為低至中等，之後若有更好的研究，結論可能改變。</li>\n</ul>\n<p></p><p></p><div class=\"separator\" style=\"clear: both; text-align: center;\"><a href=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLEwrTZhA4PFME5I6EMdODpGS1KDgen4KzdoHwBYuTxHvH26PZQOjkkZYz9qy5EI9wEAOC4lKkcRgLFgJtGq7vly37KwMG6stcF-n41Rk9nS2u3jpSsWl786rXjVWVYanEJGRLbSIia4tKnwt0XEss_YZ5nFkrgGpI1bLN8FdYkfgaum317AtIkkboGKQ/s1600/dr.ytlin-duodenal-polyp-cold-snare-05.jpg\" style=\"margin-left: 1em; margin-right: 1em;\"><img alt=\"\" data-original-height=\"1350\" data-original-width=\"1080\" height=\"640\" src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLEwrTZhA4PFME5I6EMdODpGS1KDgen4KzdoHwBYuTxHvH26PZQOjkkZYz9qy5EI9wEAOC4lKkcRgLFgJtGq7vly37KwMG6stcF-n41Rk9nS2u3jpSsWl786rXjVWVYanEJGRLbSIia4tKnwt0XEss_YZ5nFkrgGpI1bLN8FdYkfgaum317AtIkkboGKQ/w512-h640/dr.ytlin-duodenal-polyp-cold-snare-05.jpg\" width=\"512\" /></a></div><br /><p></p><br /><p></p>\n<h2>醫師的話</h2>\n<p>歐洲消化內視鏡學會（ESGE）2021 年的指引建議，小於 6 mm 的腺瘤（瘜肉的一種，少數會慢慢演變成癌）可以用冷圈套切除，但這是弱建議、證據品質低。較大的瘜肉，要看大小、型態與位置，才決定切法。</p>\n<p>目前我查不到可信的台灣數據，以上依國外研究說明。指引建議切除後 3 個月做第一次追蹤，沒有復發，1 年後再追蹤；實際時間依醫師安排。</p>\n<p>如果胃鏡報告寫到十二指腸瘜肉，回診時帶著報告與病理結果，我們一起看大小、型態，討論要不要切、怎麼切。切除後出現黑便、吐血或頭暈，要立即就醫。</p>\n<p></p><p></p><div class=\"separator\" style=\"clear: both; text-align: center;\"><a href=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidq1zHEnY9oDtq6EgUxBn0Y1MODJoMNM4QxdKFMmCyFcOTml9R3I8tN8LChMLUY-RtN8TE0CNZtf_B5561Ji64IlHVJKTj7OB1KsQIK78pnEyvELCuv1vFeqITLmex-vxBeNbbFvuGMwKo-GgTZGxMkaN22-BFftx3CKMWkgLCYquWae9COdahzTFLt4Q/s1600/dr.ytlin-duodenal-polyp-cold-snare-06.jpg\" style=\"margin-left: 1em; margin-right: 1em;\"><img alt=\"\" data-original-height=\"1350\" data-original-width=\"1080\" height=\"640\" src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidq1zHEnY9oDtq6EgUxBn0Y1MODJoMNM4QxdKFMmCyFcOTml9R3I8tN8LChMLUY-RtN8TE0CNZtf_B5561Ji64IlHVJKTj7OB1KsQIK78pnEyvELCuv1vFeqITLmex-vxBeNbbFvuGMwKo-GgTZGxMkaN22-BFftx3CKMWkgLCYquWae9COdahzTFLt4Q/w512-h640/dr.ytlin-duodenal-polyp-cold-snare-06.jpg\" width=\"512\" /></a></div><br /><p></p><br /><p></p>\n<p>木子澄安診所｜高雄市仁武區仁孝路 282 號｜07-3739496<br />林彥廷醫師　消化內科</p>\n<h2>常見問題</h2>\n<h3>十二指腸瘜肉用冷切比較安全嗎？</h3>\n<p>研究中冷切組的延遲出血較少，但資料來自小型、非隨機的研究，證據等級低至中等，還不能說冷切一定比較好。</p>\n<h3>每一顆十二指腸瘜肉都可以用冷切嗎？</h3>\n<p>不一定。ESGE 2021 指引建議小於 6 mm 的腺瘤可以用冷圈套；較大的瘜肉要看大小、型態與位置，和醫師個別討論。</p>\n<h3>切除後多久要追蹤胃鏡？</h3>\n<p>指引建議切除後 3 個月做第一次追蹤，沒有復發，1 年後再追蹤；實際時間依醫師安排。</p>\n<h3>切除後出現什麼情況要馬上就醫？</h3>\n<p>出現黑便、吐血或頭暈，要立即就醫。</p>\n<h2>參考文獻</h2>\n<ol>\n<li>Tayar M, et al. Safety of cold resection of non-ampullary duodenal polyps: Systematic review and meta-analysis. Endosc Int Open 2024;12(6):E732-E739. doi:10.1055/a-2306-6535.</li>\n<li>Miyazaki K, et al. Am J Gastroenterol 2024;119(5):856-863. doi:10.14309/ajg.0000000000002634. PMID 38131610.</li>\n<li>Vanbiervliet G, et al. Endoscopic management of superficial nonampullary duodenal tumors: European Society of Gastrointestinal Endoscopy (ESGE) Guideline. Endoscopy 2021;53:522-534. doi:10.1055/a-1442-2395.</li>\n</ol>\n<p>最後更新：2026 年 12 月 1 日</p>"
+    },
+    "link": [
+     {
+      "rel": "replies",
+      "type": "application/atom+xml",
+      "href": "https://yantinglinmd.blogspot.com/feeds/303829356598883523/comments/default",
+      "title": "張貼留言"
+     },
+     {
+      "rel": "replies",
+      "type": "text/html",
+      "href": "https://yantinglinmd.blogspot.com/2026/12/duodenal-polyp-cold-hot-snare.html#comment-form",
+      "title": "0 個意見"
+     },
+     {
+      "rel": "edit",
+      "type": "application/atom+xml",
+      "href": "https://www.blogger.com/feeds/4740397593786142149/posts/default/303829356598883523"
+     },
+     {
+      "rel": "self",
+      "type": "application/atom+xml",
+      "href": "https://www.blogger.com/feeds/4740397593786142149/posts/default/303829356598883523"
+     },
+     {
+      "rel": "alternate",
+      "type": "text/html",
+      "href": "https://yantinglinmd.blogspot.com/2026/12/duodenal-polyp-cold-hot-snare.html",
+      "title": "十二指腸瘜肉，冷切還是熱切？"
+     }
+    ]
+   }
+  ]
+ }
+}

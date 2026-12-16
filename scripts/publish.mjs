@@ -2,7 +2,8 @@
 // 用法：
 //   node scripts/publish.mjs <內容包或文章.md> --slug <英文網址> --topic <主題代碼> --desc "<搜尋說明>"
 //        [--images <圖卡資料夾>] [--tags 標籤1,標籤2] [--date YYYY-MM-DD]
-//        [--blogger <Blogger 網址>] [--threads <Threads 網址>]
+//        [--blogger <Blogger 網址>] [--threads <Threads 網址>] [--map <對照表>]
+// 帶 --blogger 時順便補進 scripts/blogger-map.json。
 // 圖片位置：內文獨立一段寫【圖卡 N：圖片說明】，N 是圖卡資料夾裡依檔名排序的第 N 張。
 // 產生：src/content/posts/<slug>/index.md、01.webp…、public/og/<slug>.jpg。
 // 任何一項不合格就整篇不寫入。之後跑 npm run build 檢查，再 commit、push。
@@ -16,6 +17,7 @@ const src = argv.find((a, i) => !a.startsWith('--') && !argv[i - 1]?.startsWith(
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
 const outDir = opt('out') || 'src/content/posts';
 const ogDir = opt('og') || 'public/og';
+const mapFile = opt('map') || 'scripts/blogger-map.json';
 const errs = [];
 const warns = [];
 
@@ -60,6 +62,10 @@ for (const k of ['blogger', 'threads']) {
   const v = opt(k);
   if (v && !/^https:\/\/\S+$/.test(v)) errs.push(`--${k} 要是 https 網址`);
 }
+// Blogger 網址要補進舊網址對新網址的對照表（migrate.test.mjs 核對兩邊一致）
+const map = opt('blogger') ? JSON.parse(fs.readFileSync(mapFile, 'utf8')) : [];
+const had = map.find((m) => m.url === opt('blogger'));
+if (had) errs.push(`Blogger 網址已在對照表 ${mapFile}，對到 ${had.slug}`);
 
 // 5. 圖卡：【圖卡 N：說明】換成圖片
 const imgDir = opt('images');
@@ -114,6 +120,10 @@ const fm = [
   '',
 ].join('\n');
 fs.writeFileSync(path.join(dir, 'index.md'), fm + text + '\n');
+if (opt('blogger')) {
+  map.push({ url: opt('blogger'), slug, topic });
+  fs.writeFileSync(mapFile, `[\n${map.map((m) => `  ${JSON.stringify(m)}`).join(',\n')}\n]\n`);
+}
 
 for (const w of warns) console.log(`提醒：${w}`);
 console.log(`已產生 ${dir}（${nums.length} 張圖${first ? '、分享圖' : '，沒有分享圖，會用網站預設圖'}）。下一步：npm run build`);

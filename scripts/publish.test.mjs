@@ -17,11 +17,13 @@ for (const n of [1, 2]) {
 const pack = (body) => `---\n狀態: 草稿\n---\n# 內容包標題\n\n## 四、一稿四投\n\n### Blog\n\n${body}\n\n### Threads\n\nThreads 版不應出現\n`;
 const good = `## 冷圈套和夾子差在哪裡\n\n第一段開頭。\n\n【圖卡 1：圖卡：冷圈套示意圖】\n\n## 怎麼選\n\n內文。\n\n【圖卡 2：圖卡：指引建議整理】\n\n## 醫師的話\n\n歡迎來門診。\n\n木子澄安診所｜高雄市仁武區仁孝路 282 號｜07-3739496\n林彥廷醫師　消化內科`;
 
+const mapFile = path.join(tmp, 'blogger-map.json');
+fs.writeFileSync(mapFile, '[\n  {"url":"https://yantinglinmd.blogspot.com/2026/08/old.html","slug":"old-post","topic":"gastroscopy"}\n]\n');
 const run = (src, args) => {
   const f = path.join(tmp, `src-${Math.random().toString(36).slice(2)}.md`);
   fs.writeFileSync(f, src);
   try {
-    const out = execFileSync('node', ['scripts/publish.mjs', f, '--out', path.join(tmp, 'posts'), '--og', path.join(tmp, 'og'), ...args], { encoding: 'utf8', stdio: 'pipe' });
+    const out = execFileSync('node', ['scripts/publish.mjs', f, '--out', path.join(tmp, 'posts'), '--og', path.join(tmp, 'og'), '--map', mapFile, ...args], { encoding: 'utf8', stdio: 'pipe' });
     return { ok: true, out };
   } catch (e) {
     return { ok: false, out: String(e.stderr) + String(e.stdout) };
@@ -76,6 +78,16 @@ check('同名文章已存在就擋下，避免蓋掉', !r.ok && r.out.includes('
 r = run(good.replace(/^## /, '# '), ['--slug', 'plain-article', ...base]);
 const md2 = r.ok ? fs.readFileSync(path.join(tmp, 'posts/plain-article/index.md'), 'utf8') : '';
 check('一般衛教文章（# 標題）也能發布', r.ok && md2.includes('title: "冷圈套和夾子差在哪裡"'), r.out + md2);
+
+// 帶 --blogger 發布時要補進 blogger-map.json（舊網址對新網址的唯一對照，migrate.test 會核對）
+const BURL = 'https://yantinglinmd.blogspot.com/2026/12/new-post.html';
+r = run(pack(good), ['--slug', 'with-blogger', ...base, '--blogger', BURL]);
+const map = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
+check('帶 --blogger 就補進對照表，舊的不動', r.ok && map.length === 2 && map[0].slug === 'old-post'
+  && map[1].url === BURL && map[1].slug === 'with-blogger' && map[1].topic === 'colonoscopy', r.out + JSON.stringify(map));
+check('對照表維持一行一篇的格式', fs.readFileSync(mapFile, 'utf8').split('\n').filter((l) => l.startsWith('  {')).length === 2, fs.readFileSync(mapFile, 'utf8'));
+r = run(pack(good), ['--slug', 'with-blogger-2', ...base, '--blogger', BURL]);
+check('Blogger 網址已在對照表上就擋下，避免一篇對到兩個網址', !r.ok && r.out.includes('對照表'), r.out);
 
 try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* 刪不掉就留給系統清 */ }
 console.log(fail ? `${fail} 項沒過` : '全部通過');
