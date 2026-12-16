@@ -53,7 +53,9 @@ draft: false               # true 時不發布
 | `npm run dev` | 本機開發，http://localhost:4321/drytlin/ |
 | `npm run build` | 建置到 `dist/`，含 Pagefind 搜尋索引 |
 | `npm run preview` | 看建置結果（站內搜尋只有這裡和線上版能用） |
-| `node scripts/import-blogger.mjs <feed.json> scripts/import-list.json` | 從 Blogger feed 搬文章 |
+| `node scripts/migrate.mjs --plan` | 列出還沒搬的 Blogger 舊文、建議主題、醫療法字眼 |
+| `node scripts/migrate.mjs` | 搬 `scripts/blogger-map.json` 上還沒搬的文章，並把站內舊連結改成新網址 |
+| `node scripts/migrate.test.mjs` | 搬家程式測試，也核對對照表與文章一一對應 |
 | `node scripts/make-default-og.mjs` | 重做預設分享圖 |
 
 ## 檔案位置
@@ -61,3 +63,4 @@ draft: false               # true 時不發布
 - 網站資料、醫師資料、主題、連結：`src/site.ts`
 - 外框與共用樣式：`src/layouts/Base.astro`
 - 文章：`src/content/posts/<網址>/index.md`
+- Blogger 舊網址對新網址：`scripts/blogger-map.json`（唯一對照表；新網址用「主題詞加區辨詞」，不用流水號）
