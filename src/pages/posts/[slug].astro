@@ -129,6 +129,13 @@ jsonld.push(...faqLd(faq));
   .body :global(li) { margin: 6px 0; }
   .body :global(h2[data-nonum] ~ ol) { font-size: 16px; line-height: 1.7; color: var(--muted); letter-spacing: 0; }
   @media (max-width: 520px) { .body { letter-spacing: .01em; } .body :global(img) { margin: 28px 0; border-radius: 8px; } }
+  /* 表格（2026-12-16）：滿版、表頭底色；6 字以內的短格子（data-short，建置時由 src/table-cells.mjs 標）不換行，其餘最窄 5em，手機版第一欄才不會折成三行 */
+  .body :global(table) { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 17px; line-height: 1.6; letter-spacing: 0; }
+  .body :global(th), .body :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .body :global(th) { background: var(--teal-50); color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--primary); }
+  .body :global(td:not([data-short])) { min-width: 5em; }
+  .body :global([data-short]) { white-space: nowrap; }
+  @media (max-width: 520px) { .body :global(table) { font-size: 15px; } .body :global(th), .body :global(td) { padding: 8px 5px; } }
   .tags { margin-top: 32px; }
   .bio { margin-top: 32px; padding: 20px 24px; background: var(--teal-50); border-radius: 10px; }
   .bio p { margin: 4px 0; }
