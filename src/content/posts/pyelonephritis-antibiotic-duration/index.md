@@ -4,7 +4,7 @@ description: "門診常聽到：「泌尿道感染，抗生素是不是多吃幾
 date: 2026-12-07
 updated: 2026-12-07
 topic: beyond
-tags: ["一般","論文導讀"]
+tags: ["論文導讀"]
 cover: ./01.webp
 coverAlt: "腎盂腎炎，抗生素要用多久？"
 blogger: https://yantinglinmd.blogspot.com/2026/12/pyelonephritis-antibiotic-duration.html

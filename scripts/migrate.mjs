@@ -156,6 +156,11 @@ export function pickTopic(tags) {
   return 'beyond';
 }
 
+// 標籤合併（YT 2026-12-16）：「肥胖」併入「減重」、「一般」沒有分類作用不留。主題要在合併前用原標籤判斷
+const TAG_MERGE = { 肥胖: '減重' };
+const TAG_DROP = new Set(['一般']);
+export const normTags = (tags) => [...new Set(tags.filter((x) => !TAG_DROP.has(x)).map((x) => TAG_MERGE[x] || x))];
+
 export function checkMap(map) {
   const errs = [];
   const seen = { url: new Map(), slug: new Map() };
@@ -290,7 +295,7 @@ async function main() {
       `date: ${e.published.$t.slice(0, 10)}`,
       `updated: ${r.updated || e.updated.$t.slice(0, 10)}`,
       `topic: ${topic}`,
-      `tags: ${JSON.stringify(tagsOf(e))}`,
+      `tags: ${JSON.stringify(normTags(tagsOf(e)))}`,
       ...(bufs.length ? [`cover: ./${names[0]}`, `coverAlt: ${JSON.stringify(r.images[0].alt || title)}`] : []),
       `blogger: ${m.url}`,
       '---',
@@ -307,10 +312,11 @@ async function main() {
   for (const slug of fs.readdirSync(POSTS)) {
     const f = path.join(POSTS, slug, 'index.md');
     const md = fs.readFileSync(f, 'utf8');
-    const next = relink(md, map); // 只改 Markdown 連結，前置資料的 blogger: 欄位不受影響
+    // 只改 Markdown 連結與標籤合併，前置資料的 blogger: 欄位不受影響
+    const next = relink(md, map).replace(/^tags: (.+)$/m, (_, j) => `tags: ${JSON.stringify(normTags(JSON.parse(j)))}`);
     if (next !== md) { fs.writeFileSync(f, next); relinked += 1; }
   }
-  console.log(`搬了 ${done} 篇；${relinked} 篇的站內連結改成新網址。`);
+  console.log(`搬了 ${done} 篇；${relinked} 篇的站內連結或標籤有更新。`);
   if (report.length) console.log(`\n醫療法字眼（只列出，沒有改）：\n${report.join('\n')}`);
 }
 

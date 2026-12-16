@@ -4,7 +4,7 @@ description: "孩子現在胖一點，長大抽高就會瘦嗎？多數不會。
 date: 2026-12-01
 updated: 2026-11-28
 topic: obesity
-tags: ["兒童","肥胖","論文導讀"]
+tags: ["兒童","減重","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：孩子胖胖的，長大就會瘦嗎？有肥胖的孩子，55% 到青春期仍有肥胖"
 blogger: https://yantinglinmd.blogspot.com/2026/12/blog-post.html

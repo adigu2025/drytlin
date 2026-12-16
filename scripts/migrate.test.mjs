@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { toMarkdown, pickTopic, checkMap, lawScan, relink, autoDesc } from './migrate.mjs';
+import { toMarkdown, pickTopic, checkMap, lawScan, relink, autoDesc, normTags } from './migrate.mjs';
 
 let pass = 0;
 const t = (name, fn) => {
@@ -96,7 +96,15 @@ const map = JSON.parse(fs.readFileSync('scripts/blogger-map.json', 'utf8'));
 t('blogger-map.json 本身格式正確', () => assert.deepEqual(checkMap(map), []));
 const posts = fs.readdirSync('src/content/posts').map((slug) => {
   const md = fs.readFileSync(path.join('src/content/posts', slug, 'index.md'), 'utf8');
-  return { slug, blogger: md.match(/^blogger: (\S+)$/m)?.[1] };
+  return { slug, blogger: md.match(/^blogger: (\S+)$/m)?.[1], tags: JSON.parse(md.match(/^tags: (.+)$/m)?.[1] || '[]') };
+});
+t('標籤合併：肥胖併入減重、刪掉「一般」、不重複（YT 2026-12-16）', () => {
+  assert.deepEqual(normTags(['減重', '肥胖', '論文導讀']), ['減重', '論文導讀']);
+  assert.deepEqual(normTags(['肥胖', '兒童']), ['減重', '兒童']);
+  assert.deepEqual(normTags(['一般', '胃']), ['胃']);
+});
+t('已搬文章沒有合併前的舊標籤', () => {
+  for (const p of posts) assert.deepEqual(p.tags, normTags(p.tags), `${p.slug} 的標籤還沒合併`);
 });
 t('對照表每一筆都有文章，舊網址一致', () => {
   for (const m of map) {

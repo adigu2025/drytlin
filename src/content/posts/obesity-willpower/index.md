@@ -4,7 +4,7 @@ description: "2026 年 11 月，JAMA 刊出一份肥胖高峰會報告，結論�
 date: 2026-11-22
 updated: 2026-12-03
 topic: obesity
-tags: ["減重","肥胖","論文導讀"]
+tags: ["減重","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：肥胖，是意志力不夠嗎？JAMA 肥胖高峰會報告：肥胖是慢性病，1980 到 2020 年代環境壓力讓多數人越過門檻"
 blogger: https://yantinglinmd.blogspot.com/2026/11/blog-post_22.html
