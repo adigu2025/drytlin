@@ -6,10 +6,9 @@ import { articlePlugin } from 'site-theme/rehype';
 import { tableCellsPlugin } from './src/table-cells.mjs';
 import { CLINIC, LINKS } from './src/site.ts';
 
-// 試運行在 GitHub Pages 子路徑；上線改成 site: 'https://drytlin.com'、拿掉 base，並把 src/site.ts 的 NOINDEX 改 false
+// 正式網域；試運行時是 site: 'https://adigu2025.github.io'、base: '/drytlin'
 export default defineConfig({
-  site: 'https://adigu2025.github.io',
-  base: '/drytlin',
+  site: 'https://drytlin.com',
   trailingSlash: 'always',
   integrations: [sitemap()],
   markdown: {

@@ -1,6 +1,6 @@
 export { url, fmtDate } from 'site-theme/lib';
 // 全站設定：網站資訊、醫師資料、主題、連結。改這裡就好，版型不用動。
-export const NOINDEX = true; // 試運行期間不讓搜尋引擎收錄，上線時改 false
+export const NOINDEX = false; // 試運行期間是 true，不讓搜尋引擎收錄
 
 export const SITE = {
   name: '林彥廷醫師的腸胃肝膽衛教',
