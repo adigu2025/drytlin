@@ -295,7 +295,7 @@ async function main() {
       `date: ${e.published.$t.slice(0, 10)}`,
       `updated: ${r.updated || e.updated.$t.slice(0, 10)}`,
       `topic: ${topic}`,
-      `tags: ${JSON.stringify(normTags(tagsOf(e)))}`,
+      `tags: ${JSON.stringify(m.tags || normTags(tagsOf(e)))}`,
       ...(bufs.length ? [`cover: ./${names[0]}`, `coverAlt: ${JSON.stringify(r.images[0].alt || title)}`] : []),
       `blogger: ${m.url}`,
       '---',

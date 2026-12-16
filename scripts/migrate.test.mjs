@@ -106,6 +106,13 @@ t('標籤合併：肥胖併入減重、刪掉「一般」、不重複（YT 2026-
 t('已搬文章沒有合併前的舊標籤', () => {
   for (const p of posts) assert.deepEqual(p.tags, normTags(p.tags), `${p.slug} 的標籤還沒合併`);
 });
+t('每篇至少一個標籤；對照表指定 tags 的照用', () => {
+  for (const p of posts) assert.ok(p.tags.length, `${p.slug} 沒有標籤（原本只有「一般」時，要在對照表寫 tags）`);
+  for (const m of map.filter((x) => x.tags)) {
+    const p = posts.find((x) => x.slug === m.slug);
+    if (p) assert.deepEqual(p.tags, m.tags, `${m.slug} 沒有照對照表的 tags`);
+  }
+});
 t('對照表每一筆都有文章，舊網址一致', () => {
   for (const m of map) {
     const p = posts.find((x) => x.slug === m.slug);
