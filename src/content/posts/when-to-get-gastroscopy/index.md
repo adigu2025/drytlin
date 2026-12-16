@@ -101,7 +101,7 @@ blogger: https://yantinglinmd.blogspot.com/2026/12/when-to-get-gastroscopy.html
 ## 延伸閱讀
 
 - 想知道胃鏡前後還要注意什麼，可以從[胃鏡系列總覽](https://yantinglinmd.blogspot.com/p/gastroscopy-guide.html)找到我寫過的胃鏡文章
-- 過去的病例分享：[吞嚥困難](https://yantinglinmd.blogspot.com/2024/12/blog-post_29.html)（2024 年）、[火燒心與吞嚥疼痛](../esophageal-ulcer/)（2026 年）
+- 過去的病例分享：[吞嚥困難](../dysphagia-gastroscopy/)（2024 年）、[火燒心與吞嚥疼痛](../esophageal-ulcer/)（2026 年）
 
 ## 參考文獻
 
