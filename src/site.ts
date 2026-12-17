@@ -19,7 +19,7 @@ export const AUTHOR = {
   specialty: '消化內科（肝膽胃腸科）',
   tagline: '用好懂的方式，整理消化內科的檢查和治療。',  // 首頁主標題下的一行
   endoscopy: '消化系內視鏡專科',  // 關於醫師頁副標
-  photo: '/img/dr-lin.webp',  // 胸像 404×505，從 public/img/pic.webp 裁出（2026-12-17）
+  photo: '/img/dr-lin.webp',  // 胸像 400×500，從 public/img/pic.webp 裁頭頂到胸口（2026-12-17 YT 要求更集中上半身）
   education: [
     '現任 木子澄安診所 消化內科醫師',
     '前 林口長庚醫院 肝膽胃腸科主治醫師',
