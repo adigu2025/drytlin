@@ -1,5 +1,5 @@
 ---
-// 首頁：左欄是專科、姓名、一行說明，接著門診常被問的問題、最新文章與依主題找文章；右欄是醫師名片卡、主題、標籤（借鑑原 Blogger 側欄）
+// 首頁：左欄是醫師頭像、專科、姓名、一行說明，接著門診常被問的問題、最新文章與依主題找文章；右欄是診所卡、主題、標籤（借鑑原 Blogger 側欄）
 // 1024px 以上左右兩欄；手機依序往下排，側欄在最後
 import Base from '../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
@@ -18,9 +18,12 @@ const faq = FAQ.map((f) => {
   <WithSide topics={false}>
     <!-- 預約與關於醫師在頁首已有，這裡不重複放按鈕 -->
     <section class="hero">
-      <p class="eyebrow">{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
-      <Title text={SITE.hero} />
-      <p class="tagline">{AUTHOR.tagline}</p>
+      <a class="ph" href={url('/about/')}><img src={url(AUTHOR.photo)} width="400" height="500" alt={AUTHOR.title} fetchpriority="high" /></a>
+      <div>
+        <p class="eyebrow">{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
+        <Title text={SITE.hero} />
+        <p class="tagline">{AUTHOR.tagline}</p>
+      </div>
     </section>
 
     <section>
@@ -57,7 +60,10 @@ const faq = FAQ.map((f) => {
 </Base>
 <style>
   /* 閱讀版：主標題區不做浮起卡片，改成紙面上的標題加細線分隔；文章與主題標題用內文深色，滑過才轉連結色 */
-  .hero { margin: 48px 0 8px; padding: 0 0 44px; border-bottom: 1px solid var(--line); }
+  .hero { margin: 48px 0 8px; padding: 0 0 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 28px; }
+  /* 頭像（2026-12-17 從側欄搬來）：圓形 112px，點了到關於醫師 */
+  .ph { flex: none; }
+  .ph img { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 0%; }
   .eyebrow { margin: 0 0 12px; font-size: 17px; font-weight: 500; letter-spacing: .04em; color: var(--primary); }
   .hero :global(h1) { margin: 0; font-size: 48px; line-height: 1.25; letter-spacing: .06em; }
   .tagline { margin: 16px 0 0; font-size: 20px; line-height: 1.8; color: var(--text); max-width: 36em; }
@@ -79,7 +85,8 @@ const faq = FAQ.map((f) => {
     .faq, .topics { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) {
-    .hero { margin-top: 32px; padding-bottom: 32px; }
+    .hero { margin-top: 32px; padding-bottom: 32px; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .ph img { width: 88px; height: 88px; }
     .eyebrow { font-size: 15px; letter-spacing: .02em; }
     .hero :global(h1) { font-size: 36px; }
     .tagline { font-size: 18px; }

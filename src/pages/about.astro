@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import WithSide from '../components/WithSide.astro';
 import { AUTHOR, CLINIC, LINKS, url } from '../site';
 // 版面照 診所官網/個人網站版面規劃.md：照片加經歷條列、h2 金色細短線分段、經歷一行一項
-// 本頁上方已有胸像，側欄名片卡不再放照片
+// 側欄是診所卡，不放醫師照片；本頁不放「專長與門診時間」按鈕
 ---
 <Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
-  <WithSide cardPhoto={false}>
+  <WithSide aboutLink={false}>
   <header class="hd">
     <img src={url(AUTHOR.photo)} width="400" height="500" alt={AUTHOR.title} fetchpriority="high" />
     <div>

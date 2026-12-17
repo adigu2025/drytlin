@@ -1,9 +1,9 @@
 ---
-// 右側欄（借鑑原 Blogger）：醫師名片卡、依主題找文章、標籤。電腦版在右邊，手機版排在內容後面
+// 右側欄（借鑑原 Blogger）：診所卡、依主題找文章、標籤。電腦版在右邊，手機版排在內容後面
 import ClinicCard from './ClinicCard.astro';
 import { TOPICS, url } from '../site';
 import { allPosts } from '../posts';
-const { topics = true, cardPhoto = true } = Astro.props as { topics?: boolean; cardPhoto?: boolean };
+const { topics = true, aboutLink = true } = Astro.props as { topics?: boolean; aboutLink?: boolean };
 const posts = await allPosts();
 const count = (id: string) => posts.filter((p) => p.data.topic === id).length;
 const tagCount = new Map<string, number>();
@@ -11,7 +11,7 @@ for (const p of posts) for (const t of p.data.tags) tagCount.set(t, (tagCount.ge
 const tags = [...tagCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant')).slice(0, 20);
 ---
 <div class="sb" data-pagefind-ignore>
-  <ClinicCard photo={cardPhoto} />
+  <ClinicCard aboutLink={aboutLink} />
   {topics && (
     <section>
       <p class="st">主題</p>

@@ -1,11 +1,11 @@
 ---
 // 主欄＋右側欄。1024px 以上左右兩欄，側欄寬 300px；以下單欄，側欄排在最後
 import Sidebar from './Sidebar.astro';
-const { topics = true, cardPhoto = true } = Astro.props as { topics?: boolean; cardPhoto?: boolean };
+const { topics = true, aboutLink = true } = Astro.props as { topics?: boolean; aboutLink?: boolean };
 ---
 <div class="with-side">
   <div class="mc"><slot /></div>
-  <aside class="sc" aria-label="側欄"><Sidebar topics={topics} cardPhoto={cardPhoto} /></aside>
+  <aside class="sc" aria-label="側欄"><Sidebar topics={topics} aboutLink={aboutLink} /></aside>
 </div>
 <style>
   .with-side { max-width: 720px; margin: 0 auto; }

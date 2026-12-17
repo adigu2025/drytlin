@@ -74,10 +74,14 @@ jsonld.push(...faqLd(faq));
     </p>
   </article>
   <Share href={abs(`/posts/${post.id}/`)} />
-  <aside class="bio" data-pagefind-ignore>
-    <p class="nm">{AUTHOR.title}｜{AUTHOR.specialty}</p>
-    <p>{CLINIC.name}。想和我討論你的狀況，歡迎到門診。</p>
-    <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/about/')}>醫師介紹</a></p>
+  <aside class="bio" aria-label="作者" data-pagefind-ignore>
+    <a class="ph" href={url('/about/')}><img src={url(AUTHOR.photo)} width="400" height="500" alt={AUTHOR.title} loading="lazy" /></a>
+    <div>
+      <p class="nm">{AUTHOR.title}</p>
+      <p class="sp"><span>{AUTHOR.specialty}</span><span>｜{AUTHOR.endoscopy}</span></p>
+      <p>{CLINIC.name}。想和我討論你的狀況，歡迎到門診。</p>
+      <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/about/')}>認識醫師</a></p>
+    </div>
   </aside>
   <div class="note-box" role="note" data-pagefind-ignore>
     <p>本文是衛教資訊，每個人的狀況不同，不能取代醫師面對面的診斷與治療。身體不舒服或症狀持續，請就醫評估。</p>
@@ -102,7 +106,7 @@ jsonld.push(...faqLd(faq));
 </div>
 </Base>
 <style>
-  /* 電腦版（1100px 以上）：左邊內文 720px，右邊側欄放醫師名片卡與目錄，目錄捲動時固定；較窄的螢幕只有一欄 */
+  /* 電腦版（1100px 以上）：左邊內文 720px，右邊側欄放診所卡與目錄，目錄捲動時固定；較窄的螢幕只有一欄 */
   .post { max-width: 720px; margin: 0 auto; }
   .side-col { display: none; }
   @media (min-width: 1100px) {
@@ -137,8 +141,14 @@ jsonld.push(...faqLd(faq));
   .body :global([data-short]) { white-space: nowrap; }
   @media (max-width: 520px) { .body :global(table) { font-size: 15px; } .body :global(th), .body :global(td) { padding: 8px 5px; } }
   .tags { margin-top: 32px; }
-  .bio { margin-top: 32px; padding: 20px 24px; background: var(--teal-50); border-radius: 10px; }
+  /* 作者框（2026-12-17）：側欄改成診所卡後，醫師照片與科別放在文章最後 */
+  .bio { margin-top: 32px; padding: 20px 24px; background: var(--teal-50); border-radius: 10px; display: flex; gap: 20px; align-items: flex-start; }
+  .bio .ph { flex: none; }
+  .bio img { display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 0%; }
   .bio p { margin: 4px 0; }
-  .bio .nm { font-weight: 700; color: var(--ink); }
+  .bio .nm { font-size: 19px; font-weight: 700; color: var(--ink); }
+  .bio .sp { font-size: 15px; color: var(--muted); }
+  .bio .sp span { display: inline-block; }  /* 窄螢幕整段換行，不把「內視鏡專科」拆開 */
+  @media (max-width: 520px) { .bio { flex-direction: column; gap: 12px; } .bio img { width: 72px; height: 72px; } }
   .bio .row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 </style>
