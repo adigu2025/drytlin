@@ -27,7 +27,8 @@ import { AUTHOR, CLINIC, LINKS, url } from '../site';
   </WithSide>
 </Base>
 <style>
-  .hd { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 8px; }
+  .hd { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; margin: 24px 0 8px; }
+  @media (min-width: 1024px) { .hd { margin-top: 40px; } }  /* 跟側欄診所卡上緣對齊（WithSide .sc 的 40px） */
   .hd img { width: 200px; height: auto; border-radius: 12px; }
   .hd h1 { margin: 0 0 8px; }
   .hd p { margin: 2px 0; }
