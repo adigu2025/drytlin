@@ -80,7 +80,7 @@ export const FAQ = [
   { q: '打減重針之前，要做哪些評估？', slug: 'glp1-injection-pre-assessment' },
 ] as const;
 
-// 主題頁「建議閱讀順序」：第一次來的人照這個順序讀，其餘文章列在下方。2026-12-17 Claude 初稿，待 YT 確認
+// 主題頁「建議閱讀順序」：第一次來的人照這個順序讀，其餘文章列在下方。2026-12-17 Claude 排、YT 定案
 // slug 找不到文章，或文章不屬於這個主題時 build 會失敗；走出診間是隨筆，不排順序
 export const READING: Record<string, string[]> = {
   gastroscopy: ['when-to-get-gastroscopy', 'transnasal-vs-transoral-gastroscopy', 'gastroscope-size', 'h-pylori-test', 'h-pylori-eradication', 'h-pylori-eradication-test'],
