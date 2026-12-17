@@ -66,3 +66,16 @@ export const TOPICS = [
 ] as const;
 
 export const topicName = (id: string) => TOPICS.find((t) => t.id === id)?.name ?? id;
+
+// 首頁「門診常被問的問題」：題目由 YT 挑（2026-12-17），每題連到回答它的文章；slug 找不到文章時 build 會失敗
+// 題目不可寫成療效保證（醫療法第 85、86 條），改字後給 iris 看
+export const FAQ = [
+  { q: '驗到幽門桿菌，一定要除菌嗎？', slug: 'h-pylori-eradication' },
+  { q: '大腸鏡前三天要怎麼吃？哪些藥要停？', slug: 'colonoscopy-three-days-before' },
+  { q: '糞便潛血陽性，一定要做大腸鏡嗎？', slug: 'positive-fit-colonoscopy' },
+  { q: '切完瘜肉，多久要再做一次大腸鏡？', slug: 'polyp-surveillance-interval' },
+  { q: '大便帶血，是痔瘡還是大腸癌？', slug: 'rectal-bleeding-hemorrhoid-or-cancer' },
+  { q: '健檢說有脂肪肝，需要吃藥嗎？', slug: 'fatty-liver-medication' },
+  { q: '胃食道逆流只能一直吃藥嗎？', slug: 'gerd-basics' },
+  { q: '打減重針之前，要做哪些評估？', slug: 'glp1-injection-pre-assessment' },
+] as const;
