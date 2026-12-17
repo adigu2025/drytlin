@@ -1,10 +1,10 @@
 ---
-// 醫師名片卡（借鑑原 Blogger 右側欄）：診所外觀、醫師、地址、電話、預約
+// 醫師名片卡（借鑑原 Blogger 右側欄）：醫師照片、醫師、地址、電話、預約（診所外觀照移到關於醫師頁）
 import { AUTHOR, CLINIC, url } from '../site';
 const { photo = true } = Astro.props as { photo?: boolean };
 ---
 <section class="card" aria-label="看診資訊" data-pagefind-ignore>
-  {photo && <img src={url('/img/clinic-front.webp')} width="560" height="613" alt={`${CLINIC.name}外觀`} loading="lazy" />}
+  {photo && <img src={url(AUTHOR.photo)} width="404" height="505" alt={AUTHOR.title} loading="lazy" />}
   <p class="nm">{AUTHOR.title}</p>
   <p class="sp">{AUTHOR.specialty}</p>
   <p class="cl">{CLINIC.name}</p>
@@ -14,7 +14,7 @@ const { photo = true } = Astro.props as { photo?: boolean };
 </section>
 <style>
   .card { padding: 24px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); font-size: 16px; line-height: 1.7; text-align: center; }
-  .card img { display: block; width: 100%; max-width: 240px; margin: 0 auto 12px; border-radius: 10px; }
+  .card img { display: block; width: 128px; height: 128px; margin: 0 auto 12px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
   .card p { margin: 2px 0; }
   .nm { font-size: 19px; font-weight: 700; color: var(--ink); }
   .sp { color: var(--muted); font-size: 15px; }

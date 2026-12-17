@@ -3,18 +3,62 @@ import Base from '../../layouts/Base.astro';
 import PostList from 'site-theme/PostList.astro';
 import Pager from 'site-theme/Pager.astro';
 import WithSide from '../../components/WithSide.astro';
-import { SITE } from '../../site';
+import { SITE, TOPICS } from '../../site';
 import { allPosts, toItems } from '../../posts';
 export async function getStaticPaths({ paginate }) {
   return paginate(await allPosts(), { pageSize: SITE.perPage });
 }
 const { page } = Astro.props;
+// 主題篩選（版面規劃檔：列表上方放主題篩選，點了不換頁）
+// 每個主題的完整清單先排好放在 <template>，點按鈕時換掉目前的清單並藏起分頁；所以在第幾頁都能篩全部文章
+const all = await allPosts();
+const groups = TOPICS.map((t) => ({ ...t, posts: all.filter((p) => p.data.topic === t.id) })).filter((g) => g.posts.length > 0);
+const intro = `共 ${page.total} 篇，新到舊排列。`;
 ---
 <Base title={page.currentPage > 1 ? `全部文章（第 ${page.currentPage} 頁）` : '全部文章'} wide>
   <WithSide>
   <h1>全部文章</h1>
-  <p class="muted">共 {page.total} 篇，新到舊排列。</p>
-  <PostList items={toItems(page.data)} />
-  <Pager page={page} />
+  <div class="tf" role="group" aria-label="依主題篩選">
+    <button type="button" aria-pressed="true" data-t="">全部</button>
+    {groups.map((g) => <button type="button" aria-pressed="false" data-t={g.id} data-n={g.posts.length} data-name={g.name}>{g.name}</button>)}
+  </div>
+  <p class="muted" id="tf-count" aria-live="polite" data-all={intro}>{intro}</p>
+  <div id="tf-list"><PostList items={toItems(page.data)} /></div>
+  <div id="tf-pager"><Pager page={page} /></div>
+  {groups.map((g) => <template data-t={g.id}><PostList items={toItems(g.posts)} /></template>)}
   </WithSide>
 </Base>
+<script>
+  const box = document.getElementById('tf-list')!;
+  const pager = document.getElementById('tf-pager')!;
+  const count = document.getElementById('tf-count')!;
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.tf button')];
+  const original = box.innerHTML;
+  const show = (id: string) => {
+    const b = btns.find((x) => x.dataset.t === id) ?? btns[0];
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const tpl = id ? document.querySelector<HTMLTemplateElement>(`template[data-t="${id}"]`) : null;
+    if (tpl && b.dataset.t) {
+      box.replaceChildren(tpl.content.cloneNode(true));
+      pager.hidden = true;
+      count.textContent = `${b.dataset.name}：共 ${b.dataset.n} 篇，新到舊排列。`;
+    } else {
+      box.innerHTML = original;
+      pager.hidden = false;
+      count.textContent = count.dataset.all ?? '';
+    }
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.t ?? '';
+    history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
+    show(id);
+  }));
+  if (location.hash) show(decodeURIComponent(location.hash.slice(1)));
+</script>
+<style>
+  .tf { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+  .tf button { min-height: 40px; padding: 0 16px; font: inherit; font-size: 15px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .tf button:hover { border-color: var(--link); color: var(--link); }
+  .tf button[aria-pressed="true"] { background: var(--link); border-color: var(--link); color: var(--bg); }  /* 用 --bg 當字色，深色模式也夠對比 */
+  .tf button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+</style>

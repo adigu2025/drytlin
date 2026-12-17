@@ -28,6 +28,7 @@ const graph = [
     alternateName: AUTHOR.en,
     medicalSpecialty: 'Gastroenterologic',
     url: new URL(url('/about/'), Astro.site).href,
+    image: new URL(url(AUTHOR.photo), Astro.site).href,
     worksFor: { '@id': `${home}#clinic` },
     sameAs: [LINKS.instagram, LINKS.threads],
   },

@@ -1,22 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
 import WithSide from '../components/WithSide.astro';
-import { AUTHOR, CLINIC, LINKS } from '../site';
+import { AUTHOR, CLINIC, LINKS, url } from '../site';
+// 版面照 診所官網/個人網站版面規劃.md：照片加經歷條列、h2 金色細短線分段、經歷一行一項
+// 本頁上方已有胸像，側欄名片卡不再放照片
 ---
 <Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
-  <WithSide>
-  <h1>{AUTHOR.title}</h1>
-  <p class="muted">{AUTHOR.en}｜{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
+  <WithSide cardPhoto={false}>
+  <header class="hd">
+    <img src={url(AUTHOR.photo)} width="404" height="505" alt={AUTHOR.title} fetchpriority="high" />
+    <div>
+      <h1>{AUTHOR.title}</h1>
+      <p class="muted">{AUTHOR.en}</p>
+      <p class="muted">{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
+    </div>
+  </header>
   <h2>學經歷</h2>
-  <ul>{AUTHOR.education.map((x) => <li>{x}</li>)}</ul>
+  <ul class="ln">{AUTHOR.education.map((x) => <li>{x}</li>)}</ul>
   <h2>專科資格與學會</h2>
-  <ul>{AUTHOR.boards.map((x) => <li>{x}</li>)}</ul>
+  <ul class="ln">{AUTHOR.boards.map((x) => <li>{x}</li>)}</ul>
   <h2>看診專長</h2>
   {AUTHOR.expertise.map(([h, d]) => <><h3>{h}</h3><p>{d}</p></>)}
   <h2>門診與預約</h2>
+  <img class="cf" src={url('/img/clinic-front.webp')} width="560" height="613" alt={`${CLINIC.name}外觀`} loading="lazy" />
   <p>{CLINIC.name}｜{CLINIC.address}（<a href={CLINIC.map}>地圖</a>）｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
   <p>門診時間、臨時停診與代診，請以線上預約頁的公告為準。</p>
   <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
   </WithSide>
 </Base>
-<style>.row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }</style>
+<style>
+  .hd { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 8px; }
+  .hd img { width: 200px; height: auto; border-radius: 12px; }
+  .hd h1 { margin: 0 0 8px; }
+  .hd p { margin: 2px 0; }
+  @media (max-width: 599px) {
+    .hd { grid-template-columns: 1fr; gap: 16px; justify-items: center; text-align: center; }
+    .hd img { width: 180px; }
+  }
+  .ln { list-style: none; padding: 0; margin: 0; }
+  .ln li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .ln li:first-child { padding-top: 0; }
+  .cf { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 0 16px; border-radius: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+</style>
