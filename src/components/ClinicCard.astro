@@ -1,9 +1,10 @@
 ---
-// 診所卡（側欄）：診所、地址、電話、預約。醫師照片與姓名放在正文（首頁大標題旁、關於頁、文章最後的作者框），側欄不重複（2026-12-17）
+// 診所卡（側欄）：診所外觀示意圖、診所、地址、電話、預約。醫師照片與姓名放在正文（首頁大標題旁、關於頁、文章最後的作者框），側欄不重複（2026-12-17）
 import { CLINIC, url } from '../site';
 const { aboutLink = true } = Astro.props as { aboutLink?: boolean };  // 關於頁本身不放「專長與門診時間」，免得連回自己
 ---
 <section class="card" aria-label="看診資訊" data-pagefind-ignore>
+  <img src={url('/img/clinic-front.webp')} width="560" height="613" alt={`${CLINIC.name}外觀`} loading="lazy" />
   <p class="cl">{CLINIC.name}</p>
   <p><a href={CLINIC.map}>{CLINIC.address}</a></p>
   <p>電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
@@ -11,6 +12,7 @@ const { aboutLink = true } = Astro.props as { aboutLink?: boolean };  // 關於�
 </section>
 <style>
   .card { padding: 24px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); font-size: 16px; line-height: 1.7; text-align: center; }
+  .card img { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto 12px; border-radius: 10px; }
   .card p { margin: 2px 0; }
   .cl { margin-bottom: 6px !important; font-size: 19px; font-weight: 700; color: var(--ink); }
   .bt { display: grid; gap: 8px; margin-top: 16px !important; }
