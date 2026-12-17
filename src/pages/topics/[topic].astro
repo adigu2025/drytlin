@@ -2,13 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import PostList from 'site-theme/PostList.astro';
 import WithSide from '../../components/WithSide.astro';
-import { TOPICS, url } from '../../site';
+import { TOPICS, READING, url } from '../../site';
 import { allPosts, toItems } from '../../posts';
 export async function getStaticPaths() {
   const posts = await allPosts();
   return TOPICS.map((t) => ({ params: { topic: t.id }, props: { t, posts: posts.filter((p) => p.data.topic === t.id) } }));
 }
 const { t, posts } = Astro.props;
+// 建議閱讀順序：照 READING 排，其餘文章維持日期新到舊
+const order = (READING[t.id] ?? []).map((slug) => {
+  const p = posts.find((x) => x.id === slug);
+  if (!p) throw new Error(`${t.name}的建議閱讀順序連到不存在或不屬於這個主題的文章：${slug}（改 src/site.ts 的 READING）`);
+  return p;
+});
+const rest = posts.filter((p) => !order.includes(p));
 const abs = (p: string) => new URL(url(p), Astro.site).href;
 const jsonld = [{ '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: '首頁', item: abs('/') },
@@ -20,7 +27,22 @@ const jsonld = [{ '@type': 'BreadcrumbList', itemListElement: [
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ 主題</p>
   <h1>{t.name}</h1>
   <p class="lead">{t.intro}</p>
-  {posts.length ? <PostList items={toItems(posts)} /> : <p class="muted">這個主題的文章整理中。</p>}
+  {order.length > 0 && (
+    <section class="order">
+      <h2>建議閱讀順序</h2>
+      <ol>
+        {order.map((p) => <li><a href={url(`/posts/${p.id}/`)}>{p.data.title}</a></li>)}
+      </ol>
+    </section>
+  )}
+  {order.length > 0 && <h2>其他文章</h2>}
+  {rest.length ? <PostList items={toItems(rest)} /> : <p class="muted">這個主題的文章整理中。</p>}
   </WithSide>
 </Base>
-<style>.lead { padding: 16px 20px; background: var(--teal-50); border-radius: 8px; }</style>
+<style>
+  .lead { padding: 16px 20px; background: var(--teal-50); border-radius: 8px; }
+  .order ol { margin: 0 0 40px; padding-left: 1.6em; }
+  .order li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.6; }
+  .order a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .order a:hover { color: var(--link); text-decoration: underline; }
+</style>
