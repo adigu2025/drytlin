@@ -18,6 +18,7 @@ export const AUTHOR = {
   en: 'Yan-Ting Lin, MD',
   specialty: '消化內科（肝膽胃腸科）',
   tagline: '用好懂的方式，整理消化內科的檢查和治療。',  // 首頁主標題下的一行
+  taglineSegs: ['用好懂的方式，', '整理消化內科的', '檢查和治療。'],  // 首頁雙色主標的第二層：一段不斷開，改 tagline 時一起改
   endoscopy: '消化系內視鏡專科',  // 關於醫師頁副標
   photo: '/img/dr-lin.webp',  // 胸像 400×500，從 public/img/pic.webp 裁頭頂到胸口（2026-12-17 YT 要求更集中上半身）
   education: [

@@ -1,5 +1,5 @@
 ---
-// 首頁：左欄是醫師頭像、專科、姓名、一行說明，接著門診常被問的問題、最新文章與依主題找文章；右欄是診所卡、主題、標籤（借鑑原 Blogger 側欄）
+// 首頁：左欄是專科、雙色主標（姓名＋一行說明）與醫師照片，接著門診常被問的問題、最新文章與依主題找文章；右欄是診所卡、主題、標籤（借鑑原 Blogger 側欄）
 // 1024px 以上左右兩欄；手機依序往下排，側欄在最後
 import Base from '../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
@@ -21,8 +21,7 @@ const faq = FAQ.map((f) => {
       <a class="ph" href={url('/about/')}><img src={url(AUTHOR.photo)} width="400" height="500" alt={AUTHOR.title} fetchpriority="high" /></a>
       <div>
         <p class="eyebrow">{AUTHOR.specialty}｜{AUTHOR.endoscopy}</p>
-        <Title text={SITE.hero} />
-        <p class="tagline">{AUTHOR.tagline}</p>
+        <Title text={SITE.hero} sub={AUTHOR.taglineSegs} />
       </div>
     </section>
 
@@ -30,7 +29,7 @@ const faq = FAQ.map((f) => {
       <h2>門診常被問的問題</h2>
       <ul class="faq">
         {faq.map((f) => (
-          <li><a href={url(`/posts/${f.slug}/`)}>{f.q}</a></li>
+          <li><a href={url(`/posts/${f.slug}/`)}><span>{f.q.split(/(?<=[，？])/).map((s) => <span class="seg">{s}</span>)}</span></a></li>
         ))}
       </ul>
     </section>
@@ -60,18 +59,20 @@ const faq = FAQ.map((f) => {
 </Base>
 <style>
   /* 閱讀版：主標題區不做浮起卡片，改成紙面上的標題加細線分隔；文章與主題標題用內文深色，滑過才轉連結色 */
-  .hero { margin: 48px 0 8px; padding: 0 0 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 28px; }
-  /* 頭像（2026-12-17 從側欄搬來）：圓形 112px，點了到關於醫師 */
+  /* 主標區（2026-12-20 網頁美感臨摹後改版）：雙色大標、字距 0、標點擠壓；照片放右邊；區塊之間留白加大 */
+  .hero { margin: 48px 0 8px; padding: 0 0 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 28px; }
   .ph { flex: none; }
-  .ph img { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 0%; }
-  .eyebrow { margin: 0 0 12px; font-size: 17px; font-weight: 500; letter-spacing: .04em; color: var(--primary); }
-  .hero :global(h1) { margin: 0; font-size: 48px; line-height: 1.25; letter-spacing: .06em; }
-  .tagline { margin: 16px 0 0; font-size: 20px; line-height: 1.8; color: var(--text); max-width: 36em; }
+  .ph img { display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 0%; }
+  .eyebrow { margin: 0 0 16px; font-size: 17px; font-weight: 500; color: var(--primary); }
+  .hero :global(h1) { margin: 0; font-size: 56px; line-height: 1.15; letter-spacing: 0; }
+  section > h2 { font-size: 28px; margin-top: 72px; }
   .faq, .latest, .topics { list-style: none; padding: 0; margin: 0; }
   .latest li { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .latest time { font-size: 15px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
   .faq { display: grid; gap: 0 40px; }
-  .faq li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .faq li { border-bottom: 1px solid var(--line); }
+  .faq a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; }
+  .faq a::after { content: "→"; flex: none; color: var(--link); font-weight: 400; }
   .faq a, .latest a, .topics a { color: var(--ink); font-weight: 600; line-height: 1.6; text-decoration: none; }
   .faq a:hover, .latest a:hover, .topics a:hover { color: var(--link); text-decoration: underline; }
   .more { margin: 20px 0 0; font-size: 16px; }
@@ -81,15 +82,15 @@ const faq = FAQ.map((f) => {
   .topics .c { margin-left: 12px; font-size: 15px; color: var(--muted); }
   .topics p { margin: 6px 0 0; font-size: 16px; line-height: 1.8; color: var(--text); }
   @media (min-width: 1024px) {
-    .hero { margin-top: 64px; }
+    .hero { margin-top: 72px; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; gap: 40px; }
+    .ph img { width: 176px; height: 220px; border-radius: 12px; }
     .faq, .topics { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) {
-    .hero { margin-top: 32px; padding-bottom: 32px; flex-direction: column; align-items: flex-start; gap: 20px; }
-    .ph img { width: 88px; height: 88px; }
-    .eyebrow { font-size: 15px; letter-spacing: .02em; }
-    .hero :global(h1) { font-size: 36px; }
-    .tagline { font-size: 18px; }
+    .hero { margin-top: 32px; padding-bottom: 40px; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .eyebrow { font-size: 15px; }
+    .hero :global(h1) { font-size: 40px; }
+    section > h2 { font-size: 24px; margin-top: 56px; }
     .latest li { grid-template-columns: 1fr; padding: 14px 0; }
   }
 </style>
