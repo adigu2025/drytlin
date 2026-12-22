@@ -3,7 +3,14 @@ import Base from '../layouts/Base.astro';
 import WithSide from '../components/WithSide.astro';
 import { AUTHOR, CLINIC, LINKS, url } from '../site';
 // 版面照 診所官網/個人網站版面規劃.md：照片加經歷條列、h2 金色細短線分段、經歷一行一項
-// 診所外觀、地址、電話在側欄診所卡與頁尾都有，「門診與預約」只寫門診時間去哪看（2026-12-17）；本頁不放「專長與門診時間」按鈕
+// 診所外觀、地址、電話在側欄診所卡與頁尾都有；「門診與預約」放林醫師時段表（YT 2026-12-22，原本只寫去哪看），舒眠時段只有這裡與 Blogger 專長頁有，調班要一起改；本頁不放「專長與門診時間」按鈕
+// 週日到週六：O＝門診、S＝舒眠腸胃鏡、B＝門診＋舒眠腸胃鏡、-＝沒有
+const HOURS: [string, string, string, string][] = [
+  ['早診', '08:00', '至 12:00', '--OSSO-'],
+  ['午診', '14:30', '至 17:30', '-SOBO--'],
+  ['晚診', '18:00', '至 21:00', '-O-OO--'],
+];
+const CELL: Record<string, [string, string[]]> = { O: ['opd', ['門診']], S: ['scope', ['舒眠', '腸胃鏡']], B: ['opd', ['門診＋', '舒眠', '腸胃鏡']], '-': ['', []] };
 ---
 <Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
   <WithSide aboutLink={false}>
@@ -22,7 +29,20 @@ import { AUTHOR, CLINIC, LINKS, url } from '../site';
   <h2>看診專長</h2>
   {AUTHOR.expertise.map(([h, d]) => <><h3>{h}</h3><p>{d}</p></>)}
   <h2>門診與預約</h2>
-  <p>門診時間、臨時停診與代診，請以線上預約頁的公告為準。</p>
+  <h3>林醫師門診與檢查時間<span style="white-space:nowrap">（2027 年 1 月起）</span></h3>
+  <table class="hours">
+    <thead><tr><th>時段</th>{[...'日一二三四五六'].map((w) => <th>{w}</th>)}</tr></thead>
+    <tbody>
+      {HOURS.map(([s, a, b, r]) => (
+        <tr>
+          <th>{s}<span>{a}</span><span>{b}</span></th>
+          {[...r].map((c) => <td class={CELL[c][0]}>{CELL[c][1].map((t) => <span>{t}</span>)}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>舒眠腸胃鏡：週一下午、週三早上與下午、週四早上，需事先預約。</p>
+  <p>臨時停診與代診，請以線上預約頁的公告為準。</p>
   <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
   </WithSide>
 </Base>
@@ -39,5 +59,16 @@ import { AUTHOR, CLINIC, LINKS, url } from '../site';
   .ln { list-style: none; padding: 0; margin: 0; }
   .ln li { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .ln li:first-child { padding-top: 0; }
+  .hours { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 14px; line-height: 1.4; margin: 12px 0 16px; }
+  .hours th, .hours td { border: 1px solid var(--line); padding: 8px 0; }
+  .hours thead th { background: #152831; color: #fff; }
+  .hours thead th:first-child { width: 17%; }
+  .hours tbody th { background: #F3F7F8; color: #152831; white-space: nowrap; }
+  .hours span { display: block; }
+  .hours th span { font-weight: 400; }
+  .hours td { font-weight: 700; }
+  .hours .opd { background: #3E6A7C; color: #fff; }
+  .hours .scope { background: #F6EBDC; color: #152831; }
+  @media (max-width: 479px) { .hours { font-size: 12px; } }
   .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 </style>
