@@ -7,6 +7,7 @@ tags: ["心血管","胃","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：沒有心血管疾病，要天天吃阿斯匹靈嗎？天秤一側 4 項增加心血管事件風險，另一側 11 項增加出血風險"
 blogger: https://yantinglinmd.blogspot.com/2026/12/aspirin-primary-prevention.html
+threads: https://www.threads.com/@dr.ytlin/post/DhEvPgxmvxC
 ---
 沒有心臟病，每天吃阿斯匹靈保護血管，值得嗎？2026 年美國 9 個學會共同發表的心血管疾病初級預防指引，結論是：不建議當作例行保健。
 
