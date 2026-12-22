@@ -41,3 +41,6 @@ a:hover { text-decoration-color: currentColor; }
 @media (max-width: 520px) {
   h2 { margin-top: 44px; }
 }
+
+/* 搜尋頁輸入框的提示字：Pagefind 預設透明度 0.2，深淺色都看不清，改用次要文字色 */
+#search .pagefind-ui__search-input::placeholder { color: var(--muted); opacity: 1; }
