@@ -7,6 +7,7 @@ tags: ["大腸","內視鏡檢查","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：歐洲大腸鏡標準，2026 年改了什麼？平均退鏡時間從至少 6 分鐘提高到至少 9 分鐘"
 blogger: https://yantinglinmd.blogspot.com/2026/12/esge-colonoscopy-quality.html
+threads: https://www.threads.com/@dr.ytlin/post/DhP45rAmgJK
 ---
 歐洲消化道內視鏡學會（ESGE）在 2026 年 12 月更新了大腸鏡品質指標。最受注目的一項，是平均退鏡時間從至少 6 分鐘提高到至少 9 分鐘。另外新增了「鋸齒狀瘜肉偵測率」，切小瘜肉的方法與腸道充氣也寫進了標準。
 
