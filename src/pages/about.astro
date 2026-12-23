@@ -4,13 +4,7 @@ import WithSide from '../components/WithSide.astro';
 import { AUTHOR, CLINIC, LINKS, url } from '../site';
 // 版面照 診所官網/個人網站版面規劃.md：照片加經歷條列、h2 金色細短線分段、經歷一行一項
 // 診所外觀、地址、電話在側欄診所卡與頁尾都有；「門診與預約」放林醫師時段表（YT 2026-12-22，原本只寫去哪看），舒眠時段只有這裡與 Blogger 專長頁有，調班要一起改；本頁不放「專長與門診時間」按鈕
-// 週日到週六：O＝門診、S＝舒眠腸胃鏡、B＝門診＋舒眠腸胃鏡、-＝沒有
-const HOURS: [string, string, string, string][] = [
-  ['早診', '08:00', '至 12:00', '--OSSO-'],
-  ['午診', '14:30', '至 17:30', '-SOBO--'],
-  ['晚診', '18:00', '至 21:00', '-O-OO--'],
-];
-const CELL: Record<string, [string, string[]]> = { O: ['opd', ['門診']], S: ['scope', ['舒眠', '腸胃鏡']], B: ['opd', ['門診＋', '舒眠', '腸胃鏡']], '-': ['', []] };
+// 時段表畫法同 品牌素材/門診時刻表/醫師個人時段表_A4橫式.html 的 #lin-sun（不放 LOGO），週日早上自費約診（2026-12-23 定案，預約頁不標）
 ---
 <Base title="關於醫師" description={`${AUTHOR.title}，${AUTHOR.specialty}，${CLINIC.name}。學經歷、看診專長與預約方式。`} wide>
   <WithSide aboutLink={false}>
@@ -29,20 +23,20 @@ const CELL: Record<string, [string, string[]]> = { O: ['opd', ['門診']], S: ['
   <h2>看診專長</h2>
   {AUTHOR.expertise.map(([h, d]) => <><h3>{h}</h3><p>{d}</p></>)}
   <h2>門診與預約</h2>
-  <h3>林醫師門診與檢查時間<span style="white-space:nowrap">（2027 年 1 月起）</span></h3>
-  <table class="hours">
-    <thead><tr><th>時段</th>{[...'日一二三四五六'].map((w) => <th>{w}</th>)}</tr></thead>
-    <tbody>
-      {HOURS.map(([s, a, b, r]) => (
-        <tr>
-          <th>{s}<span>{a}</span><span>{b}</span></th>
-          {[...r].map((c) => <td class={CELL[c][0]}>{CELL[c][1].map((t) => <span>{t}</span>)}</td>)}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <p>舒眠腸胃鏡：週一下午、週三早上與下午、週四早上，需事先預約。</p>
-  <p>臨時停診與代診，請以線上預約頁的公告為準。</p>
+  <h3><span style="white-space:nowrap">林彥廷醫師</span>　<span style="white-space:nowrap">門診與內視鏡時間</span></h3>
+<p class="sub">肝膽胃腸科｜2027 年 1 月起</p>
+<div class="hours-box">
+<table class="hours">
+  <thead><tr><th aria-label="時段"></th><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">早診<small><span>08:00</span><i style="font-style:normal"> 至 </i><span>12:00</span></small></th><td></td><td><span class="p">門診</span></td><td><span class="p s"><span>舒眠</span><span>腸胃鏡</span></span></td><td><span class="p s"><span>舒眠</span><span>腸胃鏡</span></span></td><td><span class="p">門診</span></td><td></td><td><span class="p s"><span>自費</span><span>約診</span></span></td></tr>
+    <tr><th scope="row">午診<small><span>14:30</span><i style="font-style:normal"> 至 </i><span>17:30</span></small></th><td><span class="p s"><span>舒眠</span><span>腸胃鏡</span></span></td><td><span class="p">門診</span></td><td><span class="p">門診</span><span class="p s"><span>舒眠</span><span>腸胃鏡</span></span></td><td><span class="p">門診</span></td><td></td><td><span class="r">休</span></td><td><span class="r">休</span></td></tr>
+    <tr><th scope="row">晚診<small><span>18:00</span><i style="font-style:normal"> 至 </i><span>21:00</span></small></th><td><span class="p">門診</span></td><td></td><td><span class="p">門診</span></td><td><span class="p">門診</span></td><td></td><td><span class="r">休</span></td><td><span class="r">休</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="hours-note">林醫師的門診時段，皆可安排清醒腸胃鏡檢查。</p>
+  <ul class="hours-foot"><li>舒眠腸胃鏡為鎮靜下的檢查，需事先預約。</li><li>空白時段沒有林醫師的門診。</li><li>休診前 10 分鐘停止掛號。臨時停診與代診，請以線上預約頁的公告為準。</li></ul>
   <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約與門診時間</a> <a href={LINKS.line}>診所官方 LINE</a></p>
   </WithSide>
 </Base>
@@ -59,16 +53,30 @@ const CELL: Record<string, [string, string[]]> = { O: ['opd', ['門診']], S: ['
   .ln { list-style: none; padding: 0; margin: 0; }
   .ln li { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .ln li:first-child { padding-top: 0; }
-  .hours { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 14px; line-height: 1.4; margin: 12px 0 16px; }
-  .hours th, .hours td { border: 1px solid var(--line); padding: 8px 0; }
-  .hours thead th { background: #152831; color: #fff; }
-  .hours thead th:first-child { width: 17%; }
-  .hours tbody th { background: #F3F7F8; color: #152831; white-space: nowrap; }
-  .hours span { display: block; }
-  .hours th span { font-weight: 400; }
-  .hours td { font-weight: 700; }
-  .hours .opd { background: #3E6A7C; color: #fff; }
-  .hours .scope { background: #F6EBDC; color: #152831; }
-  @media (max-width: 479px) { .hours { font-size: 12px; } }
+  .sub{color:#5C6B33;font-size:17px;font-weight:700;margin:0 0 12px}
+  .hours-box{container-type:inline-size;margin:8px 0 16px}
+  .hours{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;line-height:1.4;margin:0;font-size:15px;background:linear-gradient(rgba(185,165,120,.2),rgba(185,165,120,.2)) right/calc((100% - 112px)*2/7) 100% no-repeat}
+  .hours th,.hours td{border:0;border-bottom:1px solid var(--line);padding:0;height:88px;vertical-align:middle;background:none;color:inherit}
+  .hours thead th{height:44px;font-size:18px;font-weight:700;text-align:center;border-bottom:2px solid var(--ink);color:var(--ink)}
+  .hours thead th:first-child{width:112px}
+  .hours tbody th{text-align:left;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .hours tbody th small{display:block;font-size:14px;font-weight:500}
+  .hours .p{display:block;margin:0 2px;padding:6px 0;border:1.5px solid #5C6B33;border-radius:7px;background:#5C6B33;color:#fff;font-size:16px;font-weight:700;white-space:nowrap}
+  .hours .p+.p{margin-top:4px}
+  .hours .p.s{background:#FBEFDD;border-color:#BC7F30;color:#152831;font-size:14px;line-height:1.6}
+  .hours .r{color:var(--muted)}
+  .hours-note{border-left:6px solid #5C6B33;background:rgba(185,165,120,.2);padding:10px 14px;font-weight:700;margin:0 0 12px}
+  @container (max-width:640px){
+  .hours{background-size:calc((100% - 44px)*2/7) 100%}
+  .hours thead th:first-child{width:44px}
+  .hours thead th,.hours tbody th{font-size:15px}
+  .hours tbody th small{font-size:14px;letter-spacing:-.3px}
+  .hours tbody th small span,.hours .p.s span{display:block}
+  .hours tbody th small i{display:none}
+  .hours .p{margin:0 .5px;border-width:1px;border-radius:5px;font-size:14px}
+  .hours .p.s{font-size:12px;line-height:1.35;padding:4px 0}
+  }
+  :global(:root[data-theme="dark"]) .sub { color: #B9C98C; }
+  .hours-foot { padding-left: 1.4em; margin: 0 0 16px; }
   .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 </style>
