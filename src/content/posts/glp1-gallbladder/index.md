@@ -7,6 +7,7 @@ tags: ["減重","膽","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：用 GLP-1 減重，要注意膽囊嗎？比用其他口服減重藥，1 年內發生嚴重膽囊事件的人，每 1,000 人約多 7 人"
 blogger: https://yantinglinmd.blogspot.com/2026/12/glp1-gallbladder.html
+threads: https://www.threads.com/@dr.ytlin/post/DhUpLxLmPDC
 ---
 2026 年的一篇研究裡，用 GLP-1 類藥物（腸泌素類藥物）減重的人，膽結石比較多，但還不能證明是藥物造成的。和使用其他口服減重藥的人相比，1 年內每 1,000 人約多 7 人發生嚴重膽囊事件（因膽結石掛急診或住院，或發生膽囊炎）。有膽結石或膽囊炎病史的人，用藥前先告訴醫師。
 
