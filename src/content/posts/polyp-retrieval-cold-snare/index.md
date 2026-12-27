@@ -7,6 +7,7 @@ tags: ["內視鏡檢查","大腸","瘜肉","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：切下的小瘜肉，怎麼取出來比較快？回收時間的中位數 22 秒對 15 秒，少了 7 秒"
 blogger: https://yantinglinmd.blogspot.com/2026/12/polyp-retrieval-cold-snare.html
+threads: https://www.threads.com/@dr.ytlin/post/DhcH8PXmOdy
 ---
 韓國一篇隨機試驗裡，把切下的小瘜肉罩進透明帽（cap，套在鏡頭前端的透明短管）內，邊注水邊吸，回收時間的中位數（排在正中間的時間）是 15 秒，直接抽吸是 22 秒。兩種做法幾乎都能把瘜肉取回來。省下的 7 秒對病人有多少好處，作者也說還不確定。
 
