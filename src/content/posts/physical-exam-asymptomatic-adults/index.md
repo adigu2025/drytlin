@@ -7,6 +7,7 @@ tags: ["健康檢查","成人健檢","理學檢查","預防保健"]
 cover: ./01.webp
 coverAlt: "圖卡：身體沒有不舒服，還要做理學檢查嗎？贊成與不贊成的理由、檢查與時間對照，例行檢查能否降低死亡率，證據不足"
 blogger: https://yantinglinmd.blogspot.com/2026/12/physical-exam-asymptomatic-adults.html
+threads: https://www.threads.com/@dr.ytlin/post/DhfiLN0GDVI
 ---
 沒有不舒服，還需要從頭到腳檢查一遍嗎？以目前的研究來看，還沒有足夠證據說這樣做能降低死亡率。量血壓是例外，沒有症狀也建議定期量。
 
