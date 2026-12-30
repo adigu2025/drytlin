@@ -7,6 +7,7 @@ tags: ["膽固醇","家族性高膽固醇血症","心血管","成人健檢"]
 cover: ./01.webp
 coverAlt: "圖卡：膽固醇從年輕就高，會是遺傳嗎？未治療的患者，約一半男性在 50 歲前、3 分之 1 女性在 60 歲前發生冠狀動脈事件"
 blogger: https://yantinglinmd.blogspot.com/2026/12/familial-hypercholesterolemia.html
+threads: https://www.threads.com/@dr.ytlin/post/Dhktb-amJbg
 ---
 膽固醇從年輕就高，有可能是遺傳。壞膽固醇（LDL）190 mg/dL 以上，本人、父母、兄弟姊妹或子女又早發心肌梗塞或做過冠狀動脈處置，要考慮家族性高膽固醇血症。
 
