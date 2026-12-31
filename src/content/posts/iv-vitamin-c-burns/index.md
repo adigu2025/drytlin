@@ -7,6 +7,7 @@ tags: ["維生素 C","燒燙傷","點滴","論文導讀"]
 cover: ./01.webp
 coverAlt: "圖卡：重度燒燙傷，打高劑量維生素 C 有幫助嗎？28 天內死亡或仍需器官支持，維生素 C 組 40.8%，安慰劑組 29.7%"
 blogger: https://yantinglinmd.blogspot.com/2026/12/iv-vitamin-c-burns.html
+threads: https://www.threads.com/@dr.ytlin/post/DhmItbhGKYo
 ---
 重度燒燙傷的患者打高劑量維生素 C 點滴，會恢復得比較好嗎？2026 年發表於 JAMA 的隨機試驗，答案是沒有，而且可能有害。28 天內死亡或仍需要器官支持（呼吸器、洗腎或升壓藥）的人，維生素 C 組有 40.8%，安慰劑組有 29.7%。這個差距未達統計顯著（還不能排除是碰巧），但已經達到試驗事先訂好的停止門檻（無效或有害的跡象），所以提早結束。
 
